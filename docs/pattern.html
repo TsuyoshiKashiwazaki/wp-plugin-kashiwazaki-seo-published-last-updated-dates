@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>デザインパターン - Kashiwazaki SEO Published &amp; Last Updated Dates マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Published Dates</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="first-check.html">最初に確かめること</a></li>
+        <li><a href="display-settings.html">設定画面の見方</a></li>
+        <li><a href="position.html">表示位置</a></li>
+        <li><a href="update-rule.html">更新日の表示条件</a></li>
+        <li><a href="post-types.html">対象投稿タイプ</a></li>
+        <li class="active"><a href="pattern.html">デザインパターン</a></li>
+        <li><a href="style.html">表示スタイル</a></li>
+        <li><a href="color.html">日付の色</a></li>
+        <li><a href="label.html">ラベル</a></li>
+        <li><a href="format.html">日付の書式</a></li>
+        <li><a href="css.html">カスタムCSS</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="php.html">PHP 関数</a></li>
+        <li><a href="schema.html">構造化データ</a></li>
+        <li><a href="fresh.html">記事を直したとき</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="update.html">更新・停止・削除</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>デザインパターン</h1>
+    <p class="lead">日付の囲み方を、4 種類から選びます。「デザイン」タブのいちばん上の項目です。選ぶと、上の見本がすぐに変わります。</p>
+
+    <p>このページの内容:</p>
+    <ul>
+        <li><a href="#list">4 種類の違い</a></li>
+        <li><a href="#badge">バッジスタイル</a></li>
+        <li><a href="#simple">シンプルテキスト</a></li>
+        <li><a href="#box">ボックススタイル</a></li>
+        <li><a href="#line">ライン付きスタイル</a></li>
+        <li><a href="#steps">設定の手順</a></li>
+        <li><a href="#mobile">スマホでの見え方</a></li>
+        <li><a href="#scope">変わる場所・変わらない場所</a></li>
+        <li><a href="#help">画面の説明</a></li>
+    </ul>
+    <figure class="infographic">
+        <img src="images/infographics/pattern.png" alt="4 つのデザイン" class="lightbox-trigger" style="cursor:zoom-in;" loading="lazy">
+        <figcaption>バッジ・シンプル・ボックス・ライン付きの 4 種類です</figcaption>
+    </figure>
+
+    <h2 id="list">4 種類の違い</h2>
+    <div style="overflow-x:auto;">
+    <table style="min-width:600px;">
+        <thead><tr><th style="width:24%;">デザイン</th><th>見た目</th><th>向いているサイト</th></tr></thead>
+        <tbody>
+            <tr><td>バッジスタイル</td><td>両端の丸い白い札。うすい影（最初の設定）</td><td>ブログ全般</td></tr>
+            <tr><td>シンプルテキスト</td><td>囲みなし。文字とアイコンだけ</td><td>すっきりしたデザイン、文章が主役のサイト</td></tr>
+            <tr><td>ボックススタイル</td><td>色の付いた四角い枠と、うすい灰色の地</td><td>日付をはっきり見せたいサイト</td></tr>
+            <tr><td>ライン付きスタイル</td><td>白い札の左に、色の太い線</td><td>見出しに線を使っているサイト</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h2 id="badge">バッジスタイル</h2>
+    <figure class="screenshot">
+        <img src="images/screenshots/pattern-set-badge.png" alt="バッジスタイルを選んだところ" class="lightbox-trigger" loading="lazy">
+        <figcaption>設定画面と見本</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/pattern-badge.png" alt="バッジスタイルの記事" class="lightbox-trigger" loading="lazy">
+        <figcaption>記事の表示</figcaption>
+    </figure>
+
+    <h2 id="simple">シンプルテキスト</h2>
+    <figure class="screenshot">
+        <img src="images/screenshots/pattern-set-simple.png" alt="シンプルテキストを選んだところ" class="lightbox-trigger" loading="lazy">
+        <figcaption>設定画面と見本</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/pattern-simple.png" alt="シンプルテキストの記事" class="lightbox-trigger" loading="lazy">
+        <figcaption>記事の表示</figcaption>
+    </figure>
+
+    <h2 id="box">ボックススタイル</h2>
+    <figure class="screenshot">
+        <img src="images/screenshots/pattern-set-box.png" alt="ボックススタイルを選んだところ" class="lightbox-trigger" loading="lazy">
+        <figcaption>設定画面と見本</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/pattern-box.png" alt="ボックススタイルの記事" class="lightbox-trigger" loading="lazy">
+        <figcaption>記事の表示</figcaption>
+    </figure>
+
+    <h2 id="line">ライン付きスタイル</h2>
+    <figure class="screenshot">
+        <img src="images/screenshots/pattern-set-line.png" alt="ライン付きスタイルを選んだところ" class="lightbox-trigger" loading="lazy">
+        <figcaption>設定画面と見本</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/pattern-line.png" alt="ライン付きスタイルの記事" class="lightbox-trigger" loading="lazy">
+        <figcaption>記事の表示</figcaption>
+    </figure>
+
+    <h2 id="steps">設定の手順</h2>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p>「デザイン」タブを開きます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>4 つのうち 1 つを選びます。上の見本で、形を確かめます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p>画面の下の<strong>「設定を保存」</strong>を押します。上に「設定を保存しました。」と出れば完了です。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-body"><p>公開中の記事を開いて、テーマの中での見え方を確かめます。</p></div>
+    </div>
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>見本の日付は、今日と 90 日前の日付です。実際の記事の日付ではありません。文字の形は、記事ではテーマのものになります。</p>
+    </div>
+
+    <h2 id="mobile">スマホでの見え方</h2>
+    <p>どのデザインでも、幅のせまい画面では縦に並びます。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/pattern-mobile.png" alt="スマホのバッジスタイル" class="lightbox-trigger" loading="lazy">
+        <figcaption>バッジスタイル</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/pattern-mobile-box.png" alt="スマホのボックススタイル" class="lightbox-trigger" loading="lazy">
+        <figcaption>ボックススタイル</figcaption>
+    </figure>
+
+    <h2 id="scope">変わる場所・変わらない場所</h2>
+    <p>自動で出る日付と、<a href="php.html">PHP 関数</a>の「設定どおりの日付」に効きます。<a href="shortcode.html">ショートコード</a>の日付は、文章の中に置けるように、いつも小さな灰色の札で出ます。</p>
+
+    <h2 id="help">画面の説明</h2>
+    <div class="callout callout-note">
+        <div class="callout-title">「デザインパターン」の (i) を押すと出る説明</div>
+        <p>日付の囲み方を選びます。選ぶと、上の見本が変わります。</p>
+    </div>
+
+    <nav class="page-nav">
+        <a href="post-types.html" class="prev">対象投稿タイプ</a>
+        <a href="style.html" class="next">表示スタイル</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

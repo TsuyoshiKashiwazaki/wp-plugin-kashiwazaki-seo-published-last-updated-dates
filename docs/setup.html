@@ -12,189 +12,150 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <h2 style="color:#fff;">Published Dates</h2>
-        <span class="version">v1.0.3</span>
-        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
     </div>
     <ul>
         <li><a href="index.html">概要</a></li>
         <li class="active"><a href="setup.html">インストール・初期設定</a></li>
-        <li><a href="display-settings.html">詳細設定</a></li>
+        <li><a href="first-check.html">最初に確かめること</a></li>
+        <li><a href="display-settings.html">設定画面の見方</a></li>
+        <li><a href="position.html">表示位置</a></li>
+        <li><a href="update-rule.html">更新日の表示条件</a></li>
+        <li><a href="post-types.html">対象投稿タイプ</a></li>
+        <li><a href="pattern.html">デザインパターン</a></li>
+        <li><a href="style.html">表示スタイル</a></li>
+        <li><a href="color.html">日付の色</a></li>
+        <li><a href="label.html">ラベル</a></li>
+        <li><a href="format.html">日付の書式</a></li>
+        <li><a href="css.html">カスタムCSS</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="php.html">PHP 関数</a></li>
+        <li><a href="schema.html">構造化データ</a></li>
+        <li><a href="fresh.html">記事を直したとき</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="update.html">更新・停止・削除</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
         <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
     </ul>
 </nav>
 
 <main class="content">
     <h1>インストール・初期設定</h1>
-    <p class="lead">Kashiwazaki SEO Published &amp; Last Updated Dates のインストール方法と、日付表示に必要な基本設定を説明します。</p>
+    <p class="lead">プラグインを入れて、日付が出るまでの手順です。設定を変えなくても、有効にした時点で投稿に日付が出ます。</p>
 
-    <h2>インストール手順</h2>
-
-    <div class="step">
-        <span class="step-number">1</span>
-        <div class="step-body">
-            <p><a href="https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-published-last-updated-dates" target="_blank" rel="noopener">GitHub のリポジトリ</a>からプラグインの ZIP ファイルを入手し、WordPress 管理画面の <strong>プラグイン &gt; 新規追加 &gt; プラグインのアップロード</strong> からアップロードします。または、プラグインのフォルダを <code>/wp-content/plugins/</code> に置きます。</p>
-        </div>
-    </div>
-
-    <div class="step">
-        <span class="step-number">2</span>
-        <div class="step-body">
-            <p>アップロード後（またはフォルダを置いた後）、<strong>プラグイン</strong> の一覧で「有効化」をクリックします。</p>
-        </div>
-    </div>
-
-    <div class="step">
-        <span class="step-number">3</span>
-        <div class="step-body">
-            <p>管理画面の左メニューに「Kashiwazaki SEO Published &amp; Last Updated Dates」が追加されます。クリックして設定画面を開きます。</p>
-        </div>
-    </div>
-
-    <figure class="screenshot">
-        <img src="images/screenshots/00-menu-location.png" alt="管理画面メニューの位置" class="lightbox-trigger">
-        <figcaption>管理画面の左メニューにプラグインが追加されます</figcaption>
+    <p>このページの内容:</p>
+    <ul>
+        <li><a href="#get">1. ZIP ファイルを手に入れる</a></li>
+        <li><a href="#upload">2. WordPress にアップロードする</a></li>
+        <li><a href="#activate">3. 有効にする</a></li>
+        <li><a href="#open">4. 設定画面を開く</a></li>
+        <li><a href="#default">有効にした直後の状態</a></li>
+        <li><a href="#first">最初に決めたい 3 つのこと</a></li>
+    </ul>
+    <figure class="infographic">
+        <img src="images/infographics/setup.png" alt="導入の流れ" class="lightbox-trigger" style="cursor:zoom-in;" loading="lazy">
+        <figcaption>入手 → アップロード → 有効化 → 設定 → 確認、の 5 段階です</figcaption>
     </figure>
 
-    <div class="callout callout-tip">
-        <div class="callout-title">ヒント</div>
-        <p>有効化直後から、既定の設定（投稿で、記事の前後両方に日付を表示・JSON-LD を出力）で動き始めます。必要に応じて以下の設定を調整してください。</p>
+    <h2 id="get">1. ZIP ファイルを手に入れる</h2>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p><a href="https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-published-last-updated-dates" target="_blank" rel="noopener">GitHub のページ</a>を開きます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>緑色の「Code」ボタンを押し、「Download ZIP」を選びます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p>ZIP ファイルがパソコンに保存されます。中身を取り出さず、ZIP のまま使います。</p></div>
     </div>
 
-    <h2>基本設定</h2>
+    <h2 id="upload">2. WordPress にアップロードする</h2>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p>WordPress の管理画面で、<strong>「プラグイン」→「プラグインを追加」</strong>を開きます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>画面の上の<strong>「プラグインのアップロード」</strong>を押します。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p><strong>「ファイルを選択」</strong>で ZIP ファイルを選び、<strong>「今すぐインストール」</strong>を押します。</p></div>
+    </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/setup-upload.png" alt="プラグインのアップロードの画面" class="lightbox-trigger" loading="lazy">
+        <figcaption>ZIP ファイルを選ぶと、「今すぐインストール」が押せるようになります</figcaption>
+    </figure>
 
-    <h3>表示位置</h3>
-    <p>公開日・更新日をコンテンツのどの位置に表示するかを設定します。</p>
+    <h2 id="activate">3. 有効にする</h2>
+    <p>インストールが終わったら「プラグインを有効化」を押します。あとから有効にするときは、「プラグイン」の一覧で「有効化」を押します。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/setup-row-inactive.png" alt="有効にする前のプラグインの行" class="lightbox-trigger" loading="lazy">
+        <figcaption>有効にする前: 「有効化」を押します</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/setup-row-active.png" alt="有効にした後のプラグインの行" class="lightbox-trigger" loading="lazy">
+        <figcaption>有効にした後: 「設定」が増えます。ここからも設定画面を開けます</figcaption>
+    </figure>
 
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">表示位置</th>
-                <th>説明</th>
-            </tr>
-        </thead>
+    <h2 id="open">4. 設定画面を開く</h2>
+    <p>左のメニューのいちばん下のほうに<strong>「Kashiwazaki SEO Published &amp; Last Updated Dates」</strong>が増えています。カレンダーのアイコンが目印です。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/setup-menu.png" alt="左のメニューの位置" class="lightbox-trigger" loading="lazy">
+        <figcaption>左のメニューから設定画面を開きます</figcaption>
+    </figure>
+
+    <h2 id="default">有効にした直後の状態</h2>
+    <p>何も変えなくても、次の設定で動き始めます。</p>
+    <div style="overflow-x:auto;">
+    <table style="min-width:600px;">
+        <thead><tr><th style="width:24%;">項目</th><th>最初の設定</th><th>起きること</th></tr></thead>
         <tbody>
-            <tr>
-                <td>記事の前</td>
-                <td>記事本文の直前に日付を表示します。</td>
-            </tr>
-            <tr>
-                <td>記事の後</td>
-                <td>記事本文の直後に日付を表示します。</td>
-            </tr>
-            <tr>
-                <td>記事の前後両方</td>
-                <td>記事本文の前と後の両方に日付を表示します（有効化直後の既定）。</td>
-            </tr>
-            <tr>
-                <td>自動表示しない（ショートコードのみ）</td>
-                <td>記事本文には挿入しません。ショートコードや PHP 関数で好きな場所に表示します（<a href="display-settings.html">詳細設定</a>参照）。</td>
-            </tr>
+            <tr><td>表示位置</td><td>記事の前後両方</td><td>本文の前と後ろに、同じ日付が出ます</td></tr>
+            <tr><td>更新日の表示条件</td><td>チェックあり</td><td>公開から24時間以内の直しでは、更新日は出ません</td></tr>
+            <tr><td>対象投稿タイプ</td><td>投稿だけ</td><td>固定ページなどには出ません</td></tr>
+            <tr><td>デザインパターン</td><td>バッジスタイル</td><td>両端の丸い札の形で出ます</td></tr>
+            <tr><td>表示スタイル</td><td>アイコン + テキスト</td><td>アイコンとラベルが付きます</td></tr>
+            <tr><td>日付の色</td><td>水色</td><td>アイコン・ラベル・日付が水色になります</td></tr>
+            <tr><td>ラベル</td><td>公開日 / 更新日</td><td>日付の前に付く文字です</td></tr>
+            <tr><td>日付の書式</td><td>2026年12月1日 の形</td><td>時刻は付きません</td></tr>
+            <tr><td>構造化データ</td><td>チェックあり</td><td>検索エンジン向けの日付が入ります</td></tr>
+            <tr><td>記事を直したとき</td><td>チェックあり</td><td>前に見た人にも新しいページが出ます</td></tr>
+            <tr><td>削除するとき</td><td>チェックなし</td><td>削除しても設定は残ります</td></tr>
         </tbody>
     </table>
-
-    <h3>投稿タイプ別設定</h3>
-    <p>日付を表示する投稿タイプを選択できます。投稿（post）、固定ページ（page）、カスタム投稿タイプごとに有効・無効を切り替え、有効にした投稿タイプごとに「公開日を表示」「更新日を表示」を選べます。</p>
-
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">投稿タイプ</th>
-                <th>説明</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>投稿（post）</td>
-                <td>通常のブログ投稿。デフォルトで有効です。</td>
-            </tr>
-            <tr>
-                <td>固定ページ（page）</td>
-                <td>固定ページ。必要に応じて有効にします。</td>
-            </tr>
-            <tr>
-                <td>カスタム投稿タイプ</td>
-                <td>テーマやプラグインで追加されたカスタム投稿タイプ。個別に有効・無効を設定できます。</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="callout callout-note">
-        <div class="callout-title">補足</div>
-        <p>固定ページは通常「更新日」の概念が薄いため、デフォルトでは無効になっています。会社概要やサービスページなど、更新頻度の高い固定ページがある場合は有効にすることを推奨します。</p>
     </div>
 
-    <h3>デザインパターン</h3>
-    <p>日付表示のデザインを4種類のパターンから選択できます。</p>
-
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">パターン名</th>
-                <th>説明</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>バッジスタイル</td>
-                <td>丸みを帯びた現代的なバッジデザイン（既定）。</td>
-            </tr>
-            <tr>
-                <td>シンプルテキスト</td>
-                <td>装飾のないシンプルなテキスト表示。</td>
-            </tr>
-            <tr>
-                <td>ボックススタイル</td>
-                <td>角のあるボックス型のデザイン。</td>
-            </tr>
-            <tr>
-                <td>ライン付きスタイル</td>
-                <td>左端にカラーラインが入るデザイン。</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h2>JSON-LD構造化データ</h2>
-    <p>本プラグインは DigitalDocument + CreateAction + UpdateAction スキーマの JSON-LD を、対象投稿タイプの個別ページに自動出力します。この機能はデフォルトで有効で、設定画面の「構造化マークアップ」でオン・オフできます。各項目の意味は<a href="display-settings.html">詳細設定</a>を参照してください。</p>
-
-    <p>出力されるJSON-LDの例:</p>
-    <pre><code>{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "DigitalDocument",
-      "@id": "https://example.com/post-url/#doc",
-      "url": "https://example.com/post-url/",
-      "datePublished": "2024-01-15T10:30:00+09:00",
-      "dateModified": "2024-06-20T15:45:00+09:00"
-    },
-    {
-      "@type": "CreateAction",
-      "@id": "https://example.com/post-url/#create",
-      "startTime": "2024-01-15T10:30:00+09:00",
-      "object": { "@id": "https://example.com/post-url/#doc" }
-    },
-    {
-      "@type": "UpdateAction",
-      "@id": "https://example.com/post-url/#update",
-      "startTime": "2024-06-20T15:45:00+09:00",
-      "object": { "@id": "https://example.com/post-url/#doc" }
-    }
-  ]
-}</code></pre>
-
+    <h2 id="first">最初に決めたい 3 つのこと</h2>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p><strong>前後の両方に出すか、片方にするか。</strong>日付が 2 回出るのが気になるときは、「記事の前」だけにします。→ <a href="position.html">表示位置</a></p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p><strong>固定ページやお知らせにも出すか。</strong>最初は投稿だけです。→ <a href="post-types.html">対象投稿タイプ</a></p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p><strong>色をサイトに合わせるか。</strong>→ <a href="color.html">日付の色</a></p></div>
+    </div>
     <div class="callout callout-tip">
-        <div class="callout-title">ヒント</div>
-        <p>JSON-LDの出力は <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Googleリッチリザルトテスト</a> や <a href="https://validator.schema.org/" target="_blank" rel="noopener">Schema.org Validator</a> で確認できます。</p>
+        <div class="callout-title">おすすめ</div>
+        <p>迷ったら、「記事の前」・バッジスタイル・サイトの文字に近い濃い色、にすると、多くのブログになじみます。ほかの例は<a href="recipes.html">目的別の設定例</a>にあります。</p>
     </div>
 
     <nav class="page-nav">
-        <a href="index.html" class="prev">&laquo; 概要</a>
-        <a href="display-settings.html" class="next">詳細設定 &raquo;</a>
+        <a href="index.html" class="prev">概要</a>
+        <a href="first-check.html" class="next">最初に確かめること</a>
     </nav>
 
     <footer class="manual-footer">
         <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.3</p>
+        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.4</p>
     </footer>
 </main>
 

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用語集 - Kashiwazaki SEO Published &amp; Last Updated Dates マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Published Dates</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="first-check.html">最初に確かめること</a></li>
+        <li><a href="display-settings.html">設定画面の見方</a></li>
+        <li><a href="position.html">表示位置</a></li>
+        <li><a href="update-rule.html">更新日の表示条件</a></li>
+        <li><a href="post-types.html">対象投稿タイプ</a></li>
+        <li><a href="pattern.html">デザインパターン</a></li>
+        <li><a href="style.html">表示スタイル</a></li>
+        <li><a href="color.html">日付の色</a></li>
+        <li><a href="label.html">ラベル</a></li>
+        <li><a href="format.html">日付の書式</a></li>
+        <li><a href="css.html">カスタムCSS</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="php.html">PHP 関数</a></li>
+        <li><a href="schema.html">構造化データ</a></li>
+        <li><a href="fresh.html">記事を直したとき</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="update.html">更新・停止・削除</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li class="active"><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>用語集</h1>
+    <p class="lead">このマニュアルに出てくる言葉の説明です。</p>
+
+    <p>このページの内容:</p>
+    <ul>
+        <li><a href="#screen">画面の言葉</a></li>
+        <li><a href="#place">日付を出す方法の言葉</a></li>
+        <li><a href="#machine">ページの裏側の言葉</a></li>
+    </ul>
+
+    <h2 id="screen">画面の言葉</h2>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:32%;">言葉</th><th>意味</th></tr></thead>
+        <tbody>
+            <tr><td>公開日</td><td>記事を公開した日。WordPress の「公開」の日時です。</td></tr>
+            <tr><td>更新日</td><td>公開した後に、最後に記事を保存した日。</td></tr>
+            <tr><td>ラベル</td><td>日付の前に付く「公開日」「更新日」などの文字。</td></tr>
+            <tr><td>見本</td><td>「デザイン」タブの上に出る、見え方の例。保存する前に確かめられます。</td></tr>
+            <tr><td>投稿タイプ</td><td>ページの種類。「投稿」「固定ページ」や、テーマ・プラグインが足した種類があります。</td></tr>
+            <tr><td>固定ページ</td><td>会社案内やお問い合わせのような、日付の順に並ばないページ。</td></tr>
+            <tr><td>スラッグ</td><td>投稿タイプの表に小さく出る英字の名前。</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h2 id="place">日付を出す方法の言葉</h2>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:32%;">言葉</th><th>意味</th></tr></thead>
+        <tbody>
+            <tr><td>ショートコード</td><td>[published_date] のような、かっこで囲んだ短い書き方。公開したページでは、日付に変わります。</td></tr>
+            <tr><td>ブロック</td><td>編集画面で、文章や写真を入れる 1 つずつの箱。</td></tr>
+            <tr><td>ウィジェット</td><td>サイドバーなどに置く部品。</td></tr>
+            <tr><td>テンプレート</td><td>ページの骨組みを決める、テーマのファイル。</td></tr>
+            <tr><td>子テーマ</td><td>元のテーマを直さずに、変えた分だけを足すためのテーマ。</td></tr>
+            <tr><td>PHP</td><td>WordPress を動かしている言葉。テーマのファイルに書きます。</td></tr>
+            <tr><td>CSS</td><td>文字の大きさや色など、見た目を決める言葉。</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h2 id="machine">ページの裏側の言葉</h2>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:32%;">言葉</th><th>意味</th></tr></thead>
+        <tbody>
+            <tr><td>構造化データ</td><td>ページの内容を、検索エンジンが読みやすい決まった形で書いたデータ。</td></tr>
+            <tr><td>JSON-LD</td><td>構造化データの書き方の 1 つ。このプラグインが使っています。</td></tr>
+            <tr><td>DigitalDocument</td><td>構造化データの種類の名前。「電子の文書」という意味です。</td></tr>
+            <tr><td>キャッシュ</td><td>速く出すために、ページを一時的にためておくこと。または、ためたもの。</td></tr>
+            <tr><td>ヘッダー</td><td>ページと一緒に送られる、画面に見えない情報。Last-Modified は「最後に更新した日時」、Cache-Control は「ためたページの使い方」を伝えます。</td></tr>
+            <tr><td>RSS フィード</td><td>新しい記事を知らせるための、機械向けの一覧。</td></tr>
+            <tr><td>タイムゾーン</td><td>どの国の時刻を使うかの設定。日本は「東京」です。</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <nav class="page-nav">
+        <a href="troubleshooting.html" class="prev">トラブルシューティング</a>
+        <span></span>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

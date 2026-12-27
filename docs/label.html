@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ラベル - Kashiwazaki SEO Published &amp; Last Updated Dates マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Published Dates</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="first-check.html">最初に確かめること</a></li>
+        <li><a href="display-settings.html">設定画面の見方</a></li>
+        <li><a href="position.html">表示位置</a></li>
+        <li><a href="update-rule.html">更新日の表示条件</a></li>
+        <li><a href="post-types.html">対象投稿タイプ</a></li>
+        <li><a href="pattern.html">デザインパターン</a></li>
+        <li><a href="style.html">表示スタイル</a></li>
+        <li><a href="color.html">日付の色</a></li>
+        <li class="active"><a href="label.html">ラベル</a></li>
+        <li><a href="format.html">日付の書式</a></li>
+        <li><a href="css.html">カスタムCSS</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="php.html">PHP 関数</a></li>
+        <li><a href="schema.html">構造化データ</a></li>
+        <li><a href="fresh.html">記事を直したとき</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="update.html">更新・停止・削除</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>ラベル</h1>
+    <p class="lead">日付の前に付く「公開日」「更新日」の文字を、好きな言葉に変えられます。「デザイン」タブの 4 つ目の項目です。</p>
+
+    <p>このページの内容:</p>
+    <ul>
+        <li><a href="#what">ラベルとは</a></li>
+        <li><a href="#steps">設定の手順</a></li>
+        <li><a href="#sample">よく使われる言葉</a></li>
+        <li><a href="#empty">ラベルを付けない</a></li>
+        <li><a href="#scope">効く場所</a></li>
+        <li><a href="#help">画面の説明</a></li>
+    </ul>
+    <figure class="screenshot">
+        <img src="images/screenshots/label-row.png" alt="ラベルの項目" class="lightbox-trigger" loading="lazy">
+        <figcaption>上が公開日、下が更新日のラベルです</figcaption>
+    </figure>
+
+    <h2 id="what">ラベルとは</h2>
+    <figure class="infographic">
+        <img src="images/infographics/label.png" alt="ラベルの位置" class="lightbox-trigger" style="cursor:zoom-in;" loading="lazy">
+        <figcaption>日付の前に付く文字が、ラベルです</figcaption>
+    </figure>
+    <p>入れた文字の後ろに、「:」が自動で付きます。「:」まで書く必要はありません。</p>
+
+    <h2 id="steps">設定の手順</h2>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p>「デザイン」タブの「ラベル」で、文字を書き換えます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>上の見本で確かめます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p>画面の下の<strong>「設定を保存」</strong>を押します。上に「設定を保存しました。」と出れば完了です。</p></div>
+    </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/label-row-changed.png" alt="ラベルを変えたところ" class="lightbox-trigger" loading="lazy">
+        <figcaption>「投稿日」「最終更新」に変えたところ</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/label-preview.png" alt="変えた後の見本" class="lightbox-trigger" loading="lazy">
+        <figcaption>見本もすぐに変わります</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/label-changed.png" alt="ラベルを変えた記事" class="lightbox-trigger" loading="lazy">
+        <figcaption>記事の表示</figcaption>
+    </figure>
+
+    <h2 id="sample">よく使われる言葉</h2>
+    <div style="overflow-x:auto;">
+    <table style="min-width:600px;">
+        <thead><tr><th style="width:32%;">公開日のラベル</th><th>更新日のラベル</th><th>向いているサイト</th></tr></thead>
+        <tbody>
+            <tr><td>公開日</td><td>更新日</td><td>ブログ全般（最初の設定）</td></tr>
+            <tr><td>投稿日</td><td>最終更新</td><td>個人のブログ</td></tr>
+            <tr><td>掲載日</td><td>更新日</td><td>ニュース・お知らせ</td></tr>
+            <tr><td>初版</td><td>改訂</td><td>マニュアル・規約</td></tr>
+            <tr><td>Published</td><td>Updated</td><td>英語のサイト</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h2 id="empty">ラベルを付けない</h2>
+    <p>欄を空にすると、ラベルも「:」も出ません。日付だけになります。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/label-preview-empty.png" alt="ラベルを空にした見本" class="lightbox-trigger" loading="lazy">
+        <figcaption>両方を空にした見本</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/label-empty.png" alt="ラベルを空にした記事" class="lightbox-trigger" loading="lazy">
+        <figcaption>記事の表示</figcaption>
+    </figure>
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>ラベルを空にすると、読み上げソフトにも、どちらの日付かが伝わりません。画面で文字を隠したいだけなら、<a href="style.html#icon">「アイコンのみ」</a>を選んでください。</p>
+    </div>
+
+    <h2 id="scope">効く場所</h2>
+    <p>自動で出る日付のほか、<a href="shortcode.html">ショートコード</a>と <a href="php.html">PHP 関数</a>の日付にも使われます。ショートコードでは、1 か所だけ違うラベルにすることもできます。</p>
+
+    <h2 id="help">画面の説明</h2>
+    <div class="callout callout-note">
+        <div class="callout-title">「ラベル」の (i) を押すと出る説明</div>
+        <p>日付の前に付ける文字です。空にすると、ラベルを付けません。</p>
+    </div>
+
+    <nav class="page-nav">
+        <a href="color.html" class="prev">日付の色</a>
+        <a href="format.html" class="next">日付の書式</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

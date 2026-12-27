@@ -3,7 +3,7 @@
 [![WordPress](https://img.shields.io/badge/WordPress-5.0%2B-blue.svg)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-7.2%2B-purple.svg)](https://php.net/)
 [![License](https://img.shields.io/badge/License-GPL--2.0--or--later-green.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
-[![Version](https://img.shields.io/badge/Version-1.0.3-orange.svg)](https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-published-last-updated-dates/releases)
+[![Version](https://img.shields.io/badge/Version-1.0.4-orange.svg)](https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-published-last-updated-dates/releases)
 
 投稿や固定ページの公開日と更新日を自動で表示する、WordPress の SEO 対策プラグインです。横並びのレスポンシブなデザイン、ショートコード、テーマに組み込むための PHP 関数、既存のマークアップとぶつからない DigitalDocument 形式の構造化データ、HTTP の Last-Modified ヘッダー、表示スタイルの細かな設定を備えています。
 
@@ -19,6 +19,7 @@
 - **表示スタイルの選択** - アイコン + テキスト、テキストのみ、アイコンのみから選べます
 - **投稿タイプごとの設定** - 投稿・固定ページ・カスタム投稿タイプごとに、公開日・更新日の表示を切り替えられます
 - **日付の書式** - 日付の書式を自由に設定できます
+- **見本つきの設定画面** - 色やデザインを変えると、保存する前に見本で確かめられます
 
 ## はじめかた
 
@@ -50,11 +51,11 @@
 ### published_date / updated_date
 - `format` - 日付の書式 (例: format="Y/m/d")
 - `icon` - アイコンの表示・非表示 (例: icon="false")
-- `label` - ラベルの文字 (例: label="投稿日")
+- `label` - ラベルの文字 (例: label="投稿日")。label="" と書くとラベルを付けません
 - `class` - 追加する CSS クラス (例: class="my-custom-date")
 
 ### updated_date のみ
-- `hide_if_not_modified` - 公開から 24 時間以内の更新を表示しない (例: hide_if_not_modified="false")。省略すると設定画面の「公開直後の場合は更新日を表示しない」に従います
+- `hide_if_not_modified` - 公開から 24 時間以内の更新を表示しない (例: hide_if_not_modified="false")。省略すると設定画面の「更新日の表示条件」に従います
 
 ### publish_update_dates
 - `separator` - 区切りの文字 (例: separator=" | ")

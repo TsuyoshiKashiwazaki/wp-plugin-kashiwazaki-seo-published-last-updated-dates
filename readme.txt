@@ -2,8 +2,8 @@
 Contributors: tsuyoshikashiwazaki
 Tags: seo, published date, updated date, schema markup, structured data, last-modified
 Requires at least: 5.0
-Tested up to: 6.4
-Stable tag: 1.0.3
+Tested up to: 7.2
+Stable tag: 1.0.4
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -37,11 +37,11 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 **published_date / updated_date**
 * `format` - 日付フォーマット（例: format="Y/m/d"）
 * `icon` - アイコンの表示/非表示（例: icon="false"）
-* `label` - ラベルテキスト（例: label="投稿日"）
+* `label` - ラベルテキスト（例: label="投稿日"）。label="" と書くとラベルを付けない
 * `class` - 追加のCSSクラス（例: class="my-custom-date"）
 
 **updated_date のみ**
-* `hide_if_not_modified` - 公開から24時間以内の更新を表示しない（例: hide_if_not_modified="false"）。省略すると設定画面の「公開直後の場合は更新日を表示しない」に従う
+* `hide_if_not_modified` - 公開から24時間以内の更新を表示しない（例: hide_if_not_modified="false"）。省略すると設定画面の「更新日の表示条件」に従う
 
 **publish_update_dates**
 * `separator` - 区切り文字（例: separator=" | "）
@@ -94,7 +94,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 = なぜこのプラグインを使うべきか？ =
 
-1. **SEO効果** - Googleは新鮮なコンテンツを好みます。更新日を明示することで、コンテンツの鮮度をアピール
+1. **日付の明示** - 公開日と更新日を、読者にも検索エンジンにも分かる形で示します
 2. **Last-Modifiedヘッダー** - HTTPレスポンスヘッダーでクローラーに正確な更新日を伝達
 3. **ユーザビリティ向上** - 読者は記事がいつ書かれ、いつ更新されたかを一目で確認可能
 4. **干渉しない設計** - 既存のテーマやプラグインとの競合を回避
@@ -103,15 +103,15 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 == Installation ==
 
-1. プラグインファイルを `/wp-content/plugins/kashiwazaki-seo-published-last-updated-dates` ディレクトリにアップロード
+1. プラグインファイルを `/wp-content/plugins/wp-plugin-kashiwazaki-seo-published-last-updated-dates` ディレクトリにアップロード
 2. WordPressの「プラグイン」メニューからプラグインを有効化
 3. 管理画面に「Kashiwazaki SEO Published & Last Updated Dates」メニューが追加される
 4. 設定画面から表示方法やスタイルを設定
 
 または
 
-1. WordPress管理画面から「プラグイン」→「新規追加」を選択
-2. 「Kashiwazaki SEO Published & Last Updated Dates」を検索
+1. GitHub のページから ZIP ファイルをダウンロード
+2. WordPress管理画面の「プラグイン」→「プラグインを追加」→「プラグインのアップロード」で ZIP ファイルを選択
 3. 「今すぐインストール」をクリックし、有効化
 
 == Frequently Asked Questions ==
@@ -154,6 +154,24 @@ HTTPレスポンスヘッダーに記事の最終更新日を追加する機能�
 
 == Changelog ==
 
+= 1.0.4 =
+* 修正: 記事を直しても、前に見た人のブラウザに古いページが出ることがあった問題を修正。記事を開くたびに新しくなっていないかを確かめさせる (「その他」タブで切り替え可能)
+* 修正: 予約投稿の更新日が公開日より前の日付になることがあった問題を修正 (表示・構造化データ・Last-Modified ヘッダー)
+* 修正: 関連記事の一覧など、ページの中に並べた別の記事の本文や、本文から作る抜粋にも日付が付くことがあった問題を修正
+* 修正: カスタムCSS で日付の色・太さを変えられなかった問題を修正
+* 修正: カスタムCSS を `<style>` ごと貼ると中身まで消えていた問題を修正
+* 修正: 絵文字を入れると、データベースの種類によって設定を保存できなかった問題を修正
+* 修正: 日付の書式を空にして時刻を表示すると、時刻だけになっていた問題を修正 (既定の書式で表示する)
+* 修正: ラベルを空にすると「:」だけが残っていた問題を修正。ショートコードも `label=""` と書けばラベルを付けない
+* 修正: 投稿タイプを作るプラグインを止めている間に設定を保存すると、その投稿タイプの設定が消えていた問題を修正
+* 追加: 設定画面に、色やデザインをその場で確かめられる見本を追加
+* 追加: 設定画面に、項目ごとの説明・日付の書式の選択肢・ショートコードと PHP 関数のコピーボタン・マニュアルへのリンクを追加
+* 追加: プラグインを削除したときに設定も消すかを選べるようにした (既定は残す)
+* 変更: 設定画面を「表示する場所」「デザイン」「ショートコード・PHP」「その他」の 4 つのタブに分けた
+* 変更: 両方の日付を表示するときの公開日の薄さをやわらげ、読みやすくした
+* 変更: 日付の表示を JavaScript を使わない形にした。読み上げソフトにアイコンだけの表示でもどちらの日付かを伝える
+* 変更: マニュアル (docs/) を今の画面に合わせて作り直した
+
 = 1.0.3 =
 * 修正: Last-Modified ヘッダーと日付の要素の datetime 属性が、サイトのタイムゾーンの分だけずれていた問題を修正（日本時間のサイトでは 9 時間後の時刻になっていた）
 * 修正: 設定画面の「公開直後の場合は更新日を表示しない」が常に隠れていて変更できなかった問題を修正
@@ -187,6 +205,9 @@ HTTPレスポンスヘッダーに記事の最終更新日を追加する機能�
 * カスタムCSS対応
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+記事を直しても古いページが表示されることがある問題などを修正し、設定画面を見本つきの使いやすい形に作り直しました。
 
 = 1.0.3 =
 Last-Modified ヘッダーと日付の時刻のずれ、設定画面で変更できなかった項目、古い設定データでラベルにエラー文が出る問題など、多数の不具合を修正しました。

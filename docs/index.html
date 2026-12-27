@@ -12,144 +12,198 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <h2 style="color:#fff;">Published Dates</h2>
-        <span class="version">v1.0.3</span>
-        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
     </div>
     <ul>
         <li class="active"><a href="index.html">概要</a></li>
         <li><a href="setup.html">インストール・初期設定</a></li>
-        <li><a href="display-settings.html">詳細設定</a></li>
+        <li><a href="first-check.html">最初に確かめること</a></li>
+        <li><a href="display-settings.html">設定画面の見方</a></li>
+        <li><a href="position.html">表示位置</a></li>
+        <li><a href="update-rule.html">更新日の表示条件</a></li>
+        <li><a href="post-types.html">対象投稿タイプ</a></li>
+        <li><a href="pattern.html">デザインパターン</a></li>
+        <li><a href="style.html">表示スタイル</a></li>
+        <li><a href="color.html">日付の色</a></li>
+        <li><a href="label.html">ラベル</a></li>
+        <li><a href="format.html">日付の書式</a></li>
+        <li><a href="css.html">カスタムCSS</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="php.html">PHP 関数</a></li>
+        <li><a href="schema.html">構造化データ</a></li>
+        <li><a href="fresh.html">記事を直したとき</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="update.html">更新・停止・削除</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
         <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
     </ul>
 </nav>
 
 <main class="content">
     <h1>Kashiwazaki SEO Published &amp; Last Updated Dates マニュアル</h1>
-    <img src="images/main-visual.png" alt="Kashiwazaki SEO Published & Last Updated Dates メインビジュアル" style="width:100%;border-radius:6px;margin-bottom:16px;">
-    <p class="lead">Kashiwazaki SEO Published &amp; Last Updated Dates は、WordPressの投稿に公開日・更新日を自動表示し、DigitalDocument + CreateAction/UpdateAction スキーマのJSON-LDを出力するSEOプラグインです。カスタム要素（<code>&lt;published-date&gt;</code> / <code>&lt;updated-date&gt;</code>）による軽量な実装と、4種類のデザインパターン・3種類の表示スタイルによるカスタマイズに対応します。</p>
+    <img src="images/main-visual.png" alt="Kashiwazaki SEO Published &amp; Last Updated Dates メインビジュアル" style="width:100%;margin-bottom:16px;">
+    <p class="lead">記事に「公開日」と「更新日」を自動で表示する WordPress プラグインです。インストールして有効にすると、すぐに投稿へ日付が出ます。出す場所・見た目・対象の記事は、設定画面で選べます。</p>
 
-    <p>記事の公開日と更新日の表示は、コンテンツの信頼性と鮮度をユーザーと検索エンジンの両方に伝えます。本プラグインは日付バッジの視覚的な表示に加え、DigitalDocument JSON-LDスキーマで日付情報を構造化データとして出力します。</p>
-
-    <h2>主な機能</h2>
-
-    <div class="feature-cards">
-        <div class="feature-card">
-            <span class="icon">&#128197;</span>
-            <h4>日付表示</h4>
-            <p>投稿の公開日・更新日をコンテンツの前後に自動挿入</p>
-        </div>
-        <div class="feature-card">
-            <span class="icon">&#128202;</span>
-            <h4>構造化データ</h4>
-            <p>DigitalDocument + CreateAction/UpdateActionスキーマをJSON-LDで出力</p>
-        </div>
-        <div class="feature-card">
-            <span class="icon">&#127912;</span>
-            <h4>デザイン設定</h4>
-            <p>4種類のデザインパターン、表示スタイル、日付の色、ラベル、カスタムCSSに対応</p>
-        </div>
-    </div>
-
-    <h2>プラグインの特長</h2>
-
-    <ul>
-        <li>投稿の公開日・更新日をコンテンツの前後に自動挿入</li>
-        <li>DigitalDocument + CreateAction + UpdateAction スキーマのJSON-LDを自動出力</li>
-        <li>カスタム要素（<code>&lt;published-date&gt;</code> / <code>&lt;updated-date&gt;</code>）による軽量な実装</li>
-        <li>投稿タイプ別の表示設定に対応</li>
-        <li>4種類のデザインパターンから選択可能</li>
-        <li>日付の色・ラベル・日付フォーマット・カスタムCSSを設定可能</li>
-        <li>HTTP の Last-Modified ヘッダーを自動出力</li>
-        <li>ショートコードと PHP 関数で好きな場所に表示可能</li>
-        <li>フロントエンド: CSS 約 8.5KB、JS 約 5.5KB（カスタム要素）</li>
-    </ul>
-
-    <figure class="infographic">
-        <img src="images/infographics/overview-flow.png" alt="プラグイン概要フロー図">
-        <figcaption>Kashiwazaki SEO Published &amp; Last Updated Dates の全体フロー</figcaption>
+    <p>このマニュアルは、設定画面にあるすべての項目を、写真を使って 1 つずつ説明します。はじめての方は、上から順に読んでください。知りたい項目が決まっている方は、下の<a href="#toc">目次</a>から進んでください。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/position-before.png" alt="公開日と更新日が出た記事" class="lightbox-trigger" loading="lazy">
+        <figcaption>このプラグインが出す日付。題名の下に「更新日」と「公開日」が並びます</figcaption>
     </figure>
 
-    <h2>SEO・GEO（生成AI最適化）への効果</h2>
-
-    <h3>構造化データによる検索エンジン最適化</h3>
-    <p>本プラグインは DigitalDocument、CreateAction、UpdateAction スキーマのJSON-LDを自動出力します。構造化された日付データにより、検索エンジンがコンテンツの公開日・更新日を正確に把握できるようになり、検索結果での日付表示や鮮度評価に活用されます。</p>
-
-    <h3>E-E-A-T（経験・専門性・権威性・信頼性）への貢献</h3>
-    <p>ユーザーに公開日・更新日を明示することで、コンテンツの信頼性と透明性が向上します。Googleの品質評価ガイドラインにおけるE-E-A-T（経験・専門性・権威性・信頼性）の観点からも、日付情報の表示はポジティブなシグナルとなります。</p>
-
-    <h3>コンテンツライフサイクルの明確化</h3>
-    <p>CreateAction（作成）とUpdateAction（更新）のスキーマにより、コンテンツのライフサイクルが構造化データとして明確に伝達されます。検索エンジンはこの情報をもとに、コンテンツの鮮度や更新頻度を評価できます。</p>
-
-    <h3>生成AI（GEO）への対応</h3>
-    <p>AIは構造化された日付情報を参照し、コンテンツの新しさを評価できます。CreateAction/UpdateAction スキーマにより、AIがコンテンツの作成日・最終更新日を正確に把握し、回答の情報源としての鮮度評価に活用される可能性があります。</p>
-
-    <h2>目次（マニュアル構成）</h2>
-
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">ページ</th>
-                <th>内容</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><a href="index.html">概要</a></td>
-                <td>プラグインの機能概要、SEO/GEO効果、動作要件</td>
-            </tr>
-            <tr>
-                <td><a href="setup.html">インストール・初期設定</a></td>
-                <td>インストール手順、デザインパターン・投稿タイプ・表示位置の基本設定</td>
-            </tr>
-            <tr>
-                <td><a href="display-settings.html">詳細設定</a></td>
-                <td>設定画面の全項目、出力される HTML、JSON-LD・Last-Modified ヘッダー、ショートコードと PHP 関数</td>
-            </tr>
-            <tr>
-                <td><a href="troubleshooting.html">トラブルシューティング</a></td>
-                <td>よくある問題と対処法、動作要件、技術仕様、アーキテクチャ</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h2>動作要件</h2>
-
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">項目</th>
-                <th>要件</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>WordPress</td>
-                <td>5.0 以上</td>
-            </tr>
-            <tr>
-                <td>PHP</td>
-                <td>7.2 以上</td>
-            </tr>
-            <tr>
-                <td>対応ブラウザ</td>
-                <td>Chrome、Firefox、Safari、Edge（最新版）</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="callout callout-tip">
-        <div class="callout-title">ヒント</div>
-        <p>インストール後すぐに使い始めたい場合は、<a href="setup.html">インストール・初期設定</a>ページに進んでください。</p>
+    <h2 id="can">できること</h2>
+    <div class="feature-cards">
+        <div class="feature-card"><h3>日付の表示</h3><p>公開日と更新日を、記事の本文の前・後・両方に自動で出します。ショートコードで好きな場所にも出せます。</p></div>
+        <div class="feature-card"><h3>見た目の調整</h3><p>4 種類のデザイン、色、ラベルの文字、日付の書き方を、見本を見ながら選べます。</p></div>
+        <div class="feature-card"><h3>機械にも伝える</h3><p>同じ日付を、検索エンジンが読む形（構造化データ）でもページに入れます。</p></div>
     </div>
+    <figure class="infographic">
+        <img src="images/infographics/overview.png" alt="このプラグインの全体像" class="lightbox-trigger" style="cursor:zoom-in;" loading="lazy">
+        <figcaption>記事を公開・更新すると、日付の表示・検索エンジン向けの日付・新しいページの配信の 3 つに反映されます</figcaption>
+    </figure>
+
+    <h2 id="beforeafter">使う前と使った後</h2>
+    <figure class="screenshot">
+        <img src="images/screenshots/setup-front-before.png" alt="使う前の記事" class="lightbox-trigger" loading="lazy">
+        <figcaption>使う前: 記事の日付が分かりません</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/setup-front-after.png" alt="使った後の記事" class="lightbox-trigger" loading="lazy">
+        <figcaption>使った後: 有効にしただけの状態。本文の前と後ろに日付が出ます</figcaption>
+    </figure>
+
+    <h2 id="who">こんなときに役立ちます</h2>
+    <ul>
+        <li>記事がいつ書かれたか、いつ見直したかを、読む人に伝えたい</li>
+        <li>古い記事を直したときに、更新したことが分かるようにしたい</li>
+        <li>テーマに更新日を出す機能が無い、または見た目を変えられない</li>
+        <li>お知らせは公開日だけ、マニュアルは更新日だけ、のように種類ごとに分けたい</li>
+    </ul>
+
+    <h2 id="map">設定画面の地図</h2>
+    <p>設定画面は 4 つのタブに分かれています。どこで何を決めるかは、次のとおりです。</p>
+    <div style="overflow-x:auto;">
+    <table style="min-width:600px;">
+        <thead><tr><th style="width:20%;">タブ</th><th>決めること</th><th>説明のページ</th></tr></thead>
+        <tbody>
+            <tr><td>表示する場所</td><td>日付を出す位置、更新日を出す条件、日付を出す記事の種類</td><td><a href="position.html">表示位置</a>・<a href="update-rule.html">更新日の表示条件</a>・<a href="post-types.html">対象投稿タイプ</a></td></tr>
+            <tr><td>デザイン</td><td>囲み方、アイコン、色、ラベル、日付の書き方、CSS</td><td><a href="pattern.html">デザインパターン</a>・<a href="style.html">表示スタイル</a>・<a href="color.html">日付の色</a>・<a href="label.html">ラベル</a>・<a href="format.html">日付の書式</a>・<a href="css.html">カスタムCSS</a></td></tr>
+            <tr><td>ショートコード・PHP</td><td>好きな場所に日付を出すための書き方</td><td><a href="shortcode.html">ショートコード</a>・<a href="php.html">PHP 関数</a></td></tr>
+            <tr><td>その他</td><td>構造化データ、古いページを出さない設定、削除するときの扱い</td><td><a href="schema.html">構造化データ</a>・<a href="fresh.html">記事を直したとき</a>・<a href="update.html">更新・停止・削除</a></td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h2 id="seo">検索エンジンと生成 AI に伝わること</h2>
+    <p>このプラグインは、読む人に見える日付と、機械が読む日付（構造化データ）の両方をページに入れます。どちらにも、同じ公開日・更新日が入ります。</p>
+    <ul>
+        <li><strong>検索エンジン（SEO）:</strong> 記事がいつ公開され、いつ更新されたかを、決まった形で伝えられます。</li>
+        <li><strong>生成 AI（GEO）:</strong> 本文の文字としても日付が入るため、ページを読む AI が、記事の新しさを文章から読み取れます。</li>
+        <li><strong>読む人:</strong> 情報の新しさを、本文を読む前に確かめられます。</li>
+    </ul>
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>日付を出すと検索の順位が上がる、検索結果に必ず日付が出る、という約束はできません。検索結果にどの日付を出すかは、検索エンジンが決めます。</p>
+    </div>
+
+    <h2 id="toc">目次</h2>
+
+    <h3>はじめに</h3>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:32%;">ページ</th><th>内容</th></tr></thead>
+        <tbody>
+            <tr><td><a href="setup.html">インストール・初期設定</a></td><td>入れ方、最初の設定の一覧、最初に決めること</td></tr>
+            <tr><td><a href="first-check.html">最初に確かめること</a></td><td>日付が出ているか、テーマと重なっていないか、スマホでの見え方</td></tr>
+            <tr><td><a href="display-settings.html">設定画面の見方</a></td><td>4 つのタブ、保存のしかた、メッセージの一覧</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h3>表示する場所</h3>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:32%;">ページ</th><th>内容</th></tr></thead>
+        <tbody>
+            <tr><td><a href="position.html">表示位置</a></td><td>本文の前・後・両方・自動では出さない</td></tr>
+            <tr><td><a href="update-rule.html">更新日の表示条件</a></td><td>公開してすぐの直しで、更新日を出すか</td></tr>
+            <tr><td><a href="post-types.html">対象投稿タイプ</a></td><td>日付を出す記事の種類と、公開日・更新日の選び方</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h3>デザイン</h3>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:32%;">ページ</th><th>内容</th></tr></thead>
+        <tbody>
+            <tr><td><a href="pattern.html">デザインパターン</a></td><td>バッジ・シンプル・ボックス・ライン付き</td></tr>
+            <tr><td><a href="style.html">表示スタイル</a></td><td>アイコンとラベルの付け方</td></tr>
+            <tr><td><a href="color.html">日付の色</a></td><td>色の選び方と例</td></tr>
+            <tr><td><a href="label.html">ラベル</a></td><td>「公開日」「更新日」の文字の変え方</td></tr>
+            <tr><td><a href="format.html">日付の書式</a></td><td>日付の書き方、曜日、時刻</td></tr>
+            <tr><td><a href="css.html">カスタムCSS</a></td><td>そのまま使える 7 つの例と、指定に使う名前</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h3>好きな場所に出す</h3>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:32%;">ページ</th><th>内容</th></tr></thead>
+        <tbody>
+            <tr><td><a href="shortcode.html">ショートコード</a></td><td>好きな場所に出す書き方と、細かい指定</td></tr>
+            <tr><td><a href="php.html">PHP 関数</a></td><td>題名の下や記事の一覧に出す方法</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h3>その他の設定</h3>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:32%;">ページ</th><th>内容</th></tr></thead>
+        <tbody>
+            <tr><td><a href="schema.html">構造化データ</a></td><td>検索エンジン向けの日付</td></tr>
+            <tr><td><a href="fresh.html">記事を直したとき</a></td><td>前に見た人にも新しいページを出す設定</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h3>使いこなす・困ったとき</h3>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:32%;">ページ</th><th>内容</th></tr></thead>
+        <tbody>
+            <tr><td><a href="recipes.html">目的別の設定例</a></td><td>ブログ・お知らせ・マニュアルなどの選び方</td></tr>
+            <tr><td><a href="update.html">更新・停止・削除</a></td><td>新しいバージョンへの入れ替え、止めるとき、消すとき</td></tr>
+            <tr><td><a href="faq.html">よくある質問</a></td><td>よくある疑問への答え</td></tr>
+            <tr><td><a href="troubleshooting.html">トラブルシューティング</a></td><td>困ったときの、症状ごとの直し方</td></tr>
+            <tr><td><a href="glossary.html">用語集</a></td><td>言葉の説明</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h2 id="req">動作に必要なもの</h2>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:32%;">項目</th><th>必要なもの</th></tr></thead>
+        <tbody>
+            <tr><td>WordPress</td><td>5.0 以上</td></tr>
+            <tr><td>PHP</td><td>7.2 以上</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <p>記事のページで読み込むのは、小さな CSS のファイル 1 つだけです。JavaScript は使いません。外のサービスとの通信もありません。</p>
 
     <nav class="page-nav">
         <span></span>
-        <a href="setup.html" class="next">インストール・初期設定 &raquo;</a>
+        <a href="setup.html" class="next">インストール・初期設定</a>
     </nav>
 
     <footer class="manual-footer">
         <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.3</p>
+        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.4</p>
     </footer>
 </main>
 

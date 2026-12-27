@@ -5,6 +5,30 @@ Kashiwazaki SEO Published & Last Updated Dates の主な変更をこのファイ
 書式は [Keep a Changelog](https://keepachangelog.com/ja/1.0.0/) にもとづき、
 バージョン番号は [セマンティック バージョニング](https://semver.org/lang/ja/) に従います。
 
+## [1.0.4] - 2026-12-27
+
+### 追加
+- 設定画面に、色やデザインをその場で確かめられる見本を追加
+- 設定画面に、項目ごとの説明・日付の書式の選択肢・ショートコードと PHP 関数のコピーボタン・マニュアルへのリンクを追加
+- プラグインを削除したときに設定も消すかを選べるようにした (既定は残す)
+
+### 変更
+- 設定画面を「表示する場所」「デザイン」「ショートコード・PHP」「その他」の 4 つのタブに分けた
+- 両方の日付を表示するときの公開日の薄さをやわらげ、読みやすくした
+- 日付の表示を JavaScript を使わない形にした。読み上げソフトにアイコンだけの表示でもどちらの日付かを伝える
+- マニュアル (docs/) を今の画面に合わせて作り直した
+
+### 修正
+- 記事を直しても、前に見た人のブラウザに古いページが出ることがあった問題を修正。記事を開くたびに新しくなっていないかを確かめさせる (「その他」タブで切り替え可能)
+- 予約投稿の更新日が公開日より前の日付になることがあった問題を修正 (表示・構造化データ・Last-Modified ヘッダー)
+- 関連記事の一覧など、ページの中に並べた別の記事の本文や、本文から作る抜粋にも日付が付くことがあった問題を修正
+- カスタムCSS で日付の色・太さを変えられなかった問題を修正
+- カスタムCSS を `<style>` ごと貼ると中身まで消えていた問題を修正
+- 絵文字を入れると、データベースの種類によって設定を保存できなかった問題を修正
+- 日付の書式を空にして時刻を表示すると、時刻だけになっていた問題を修正 (既定の書式で表示する)
+- ラベルを空にすると「:」だけが残っていた問題を修正。ショートコードも `label=""` と書けばラベルを付けない
+- 投稿タイプを作るプラグインを止めている間に設定を保存すると、その投稿タイプの設定が消えていた問題を修正
+
 ## [1.0.3] - 2026-10-04
 
 ### 修正
@@ -72,7 +96,8 @@ Kashiwazaki SEO Published & Last Updated Dates の主な変更をこのファイ
 - 国際化に対応している
 - データベースへの問い合わせを少なくして動作を軽くしている
 
-[1.0.3]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-published-last-updated-dates/releases/tag/v1.0.3-dev
+[1.0.4]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-published-last-updated-dates/releases/tag/v1.0.4-dev
+[1.0.3]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-published-last-updated-dates/releases/tag/v1.0.3
 [1.0.2]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-published-last-updated-dates/releases/tag/v1.0.2
 [1.0.1]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-published-last-updated-dates/releases/tag/v1.0.1
 [1.0.0]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-published-last-updated-dates/releases/tag/v1.0.0

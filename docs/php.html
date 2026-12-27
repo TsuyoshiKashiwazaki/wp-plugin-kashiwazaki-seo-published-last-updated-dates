@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP 関数 - Kashiwazaki SEO Published &amp; Last Updated Dates マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Published Dates</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="first-check.html">最初に確かめること</a></li>
+        <li><a href="display-settings.html">設定画面の見方</a></li>
+        <li><a href="position.html">表示位置</a></li>
+        <li><a href="update-rule.html">更新日の表示条件</a></li>
+        <li><a href="post-types.html">対象投稿タイプ</a></li>
+        <li><a href="pattern.html">デザインパターン</a></li>
+        <li><a href="style.html">表示スタイル</a></li>
+        <li><a href="color.html">日付の色</a></li>
+        <li><a href="label.html">ラベル</a></li>
+        <li><a href="format.html">日付の書式</a></li>
+        <li><a href="css.html">カスタムCSS</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li class="active"><a href="php.html">PHP 関数</a></li>
+        <li><a href="schema.html">構造化データ</a></li>
+        <li><a href="fresh.html">記事を直したとき</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="update.html">更新・停止・削除</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>PHP 関数</h1>
+    <p class="lead">テーマのファイルに書いて、題名の下や記事の一覧などに日付を出す方法です。テーマを直せる方向けです。</p>
+
+    <p>このページの内容:</p>
+    <ul>
+        <li><a href="#where">どんなときに使うか</a></li>
+        <li><a href="#list-all">関数の一覧</a></li>
+        <li><a href="#steps">使い方（題名の下に出す例）</a></li>
+        <li><a href="#each">公開日だけ・更新日だけ</a></li>
+        <li><a href="#text">文章の中に入れる</a></li>
+        <li><a href="#list">記事の一覧に出す</a></li>
+    </ul>
+    <figure class="screenshot">
+        <img src="images/screenshots/php-table.png" alt="PHP 関数の一覧" class="lightbox-trigger" loading="lazy">
+        <figcaption>「ショートコード・PHP」タブの下の表。「コピー」で写せます</figcaption>
+    </figure>
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>テーマのファイルを書きまちがえると、サイトが表示されなくなることがあります。先に控えを取り、子テーマで作業してください。自信が無いときは、<a href="shortcode.html">ショートコード</a>を使います。</p>
+    </div>
+    <p>テーマのテンプレート（single.php や page.php）に書くときに使います。</p>
+
+    <h2 id="where">どんなときに使うか</h2>
+    <figure class="infographic">
+        <img src="images/infographics/php.png" alt="PHP 関数で出せる場所" class="lightbox-trigger" style="cursor:zoom-in;" loading="lazy">
+        <figcaption>本文の外にも、日付を出せます</figcaption>
+    </figure>
+    <ul>
+        <li>題名のすぐ下など、本文の外に出したい</li>
+        <li>記事の一覧にも、1 件ずつ日付を出したい</li>
+        <li>テーマの文章の中に、日付の文字だけを入れたい</li>
+    </ul>
+
+    <h2 id="list-all">関数の一覧</h2>
+    <div style="overflow-x:auto;">
+    <table style="min-width:600px;">
+        <thead><tr><th style="width:17%;">出るもの</th><th>書き方</th><th>設定との関係</th></tr></thead>
+        <tbody>
+            <tr><td>設定どおりの日付</td><td><code>&lt;?php KSPLUD_Display::display_both_dates(); ?&gt;</code></td><td>公開日・更新日の選び方、表示条件、デザインに従います</td></tr>
+            <tr><td>公開日</td><td><code>&lt;?php KSPLUD_Display::display_published_date(); ?&gt;</code></td><td>公開日のチェックに関係なく出ます</td></tr>
+            <tr><td>更新日</td><td><code>&lt;?php KSPLUD_Display::display_updated_date(); ?&gt;</code></td><td>更新日のチェックと表示条件に従います。合わない記事では何も出ません</td></tr>
+            <tr><td>ID が 123 の記事の公開日</td><td><code>&lt;?php KSPLUD_Display::display_published_date(123); ?&gt;</code></td><td>かっこの中に、記事の番号を書きます。ほかの関数でも使えます</td></tr>
+            <tr><td>公開日の文字だけ</td><td><code>&lt;?php echo KSPLUD_Display::get_published_date(); ?&gt;</code></td><td>アイコンもラベルも付きません</td></tr>
+            <tr><td>更新日の文字だけ</td><td><code>&lt;?php echo KSPLUD_Display::get_updated_date(); ?&gt;</code></td><td>表示条件に関係なく、いつも出ます</td></tr>
+            <tr><td>公開日の文字だけ（書式を指定）</td><td><code>&lt;?php echo KSPLUD_Display::get_published_date(null, 'Y/m/d'); ?&gt;</code></td><td>この 1 か所だけ、書き方を変えます</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h2 id="steps">使い方（題名の下に出す例）</h2>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p>設定画面の<a href="position.html#none">表示位置</a>を「自動表示しない」にして保存します。2 重に出るのを防ぐためです。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>子テーマの、記事のページのテンプレート（single.php など）を開きます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p>題名を出している行の下に、「設定どおりの日付」の書き方を貼ります。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-body"><p>ファイルを保存し、記事を開いて確かめます。</p></div>
+    </div>
+    <pre><code>&lt;h1&gt;&lt;?php the_title(); ?&gt;&lt;/h1&gt;
+&lt;?php
+if (class_exists(&#x27;KSPLUD_Display&#x27;)) {
+    KSPLUD_Display::display_both_dates();
+}
+?&gt;</code></pre>
+    <figure class="screenshot">
+        <img src="images/screenshots/php-both.png" alt="題名の下に出した例" class="lightbox-trigger" loading="lazy">
+        <figcaption>題名の下に、設定どおりの日付が出ます</figcaption>
+    </figure>
+    <div class="callout callout-tip">
+        <div class="callout-title">おすすめ</div>
+        <p>例のように <code>class_exists</code> で囲んでおくと、プラグインを止めたときにもエラーになりません。囲まずに書くと、止めたときにページが表示されなくなります。</p>
+    </div>
+
+    <h2 id="each">公開日だけ・更新日だけ</h2>
+    <figure class="screenshot">
+        <img src="images/screenshots/php-pub.png" alt="公開日だけの例" class="lightbox-trigger" loading="lazy">
+        <figcaption>display_published_date の表示</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/php-upd.png" alt="更新日だけの例" class="lightbox-trigger" loading="lazy">
+        <figcaption>display_updated_date の表示</figcaption>
+    </figure>
+
+    <h2 id="text">文章の中に入れる</h2>
+    <pre><code>&lt;p&gt;この記事は &lt;?php echo KSPLUD_Display::get_published_date(); ?&gt; に公開し、
+&lt;?php echo KSPLUD_Display::get_updated_date(); ?&gt; に更新しました。&lt;/p&gt;</code></pre>
+    <figure class="screenshot">
+        <img src="images/screenshots/php-text.png" alt="文章の中に入れた例" class="lightbox-trigger" loading="lazy">
+        <figcaption>日付の文字だけが入ります</figcaption>
+    </figure>
+    <pre><code>&lt;p&gt;公開: &lt;?php echo KSPLUD_Display::get_published_date(null, &#x27;Y/m/d&#x27;); ?&gt;&lt;/p&gt;</code></pre>
+    <figure class="screenshot">
+        <img src="images/screenshots/php-fmt.png" alt="書式を変えた例" class="lightbox-trigger" loading="lazy">
+        <figcaption>この 1 か所だけ「2026/11/01」の形になります</figcaption>
+    </figure>
+
+    <h2 id="list">記事の一覧に出す</h2>
+    <p>一覧のテンプレートの、1 件ずつくり返している所に書きます。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/php-list.png" alt="記事の一覧に出した例" class="lightbox-trigger" loading="lazy">
+        <figcaption>一覧の 1 件ずつに日付が出ます。直していない記事は、公開日だけです</figcaption>
+    </figure>
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>ブロックテーマ（サイト全体をブロックで編集するテーマ）には、直すテンプレートの PHP ファイルがありません。本文の中に<a href="shortcode.html">ショートコード</a>を入れて使ってください。</p>
+    </div>
+
+    <nav class="page-nav">
+        <a href="shortcode.html" class="prev">ショートコード</a>
+        <a href="schema.html" class="next">構造化データ</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

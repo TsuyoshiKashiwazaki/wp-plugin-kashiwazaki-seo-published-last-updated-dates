@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>更新・停止・削除 - Kashiwazaki SEO Published &amp; Last Updated Dates マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Published Dates</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="first-check.html">最初に確かめること</a></li>
+        <li><a href="display-settings.html">設定画面の見方</a></li>
+        <li><a href="position.html">表示位置</a></li>
+        <li><a href="update-rule.html">更新日の表示条件</a></li>
+        <li><a href="post-types.html">対象投稿タイプ</a></li>
+        <li><a href="pattern.html">デザインパターン</a></li>
+        <li><a href="style.html">表示スタイル</a></li>
+        <li><a href="color.html">日付の色</a></li>
+        <li><a href="label.html">ラベル</a></li>
+        <li><a href="format.html">日付の書式</a></li>
+        <li><a href="css.html">カスタムCSS</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="php.html">PHP 関数</a></li>
+        <li><a href="schema.html">構造化データ</a></li>
+        <li><a href="fresh.html">記事を直したとき</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li class="active"><a href="update.html">更新・停止・削除</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>更新・停止・削除</h1>
+    <p class="lead">新しいバージョンへの入れ替え方と、止めるとき・消すときに何が起きるかです。</p>
+
+    <p>このページの内容:</p>
+    <ul>
+        <li><a href="#version">使っているバージョンを見る</a></li>
+        <li><a href="#up">新しいバージョンに更新する</a></li>
+        <li><a href="#stop">停止する</a></li>
+        <li><a href="#uninstall">削除する</a></li>
+    </ul>
+    <figure class="infographic">
+        <img src="images/infographics/update.png" alt="操作と設定の行方" class="lightbox-trigger" style="cursor:zoom-in;" loading="lazy">
+        <figcaption>更新と停止では、設定は残ります。削除のときは選べます</figcaption>
+    </figure>
+
+    <h2 id="version">使っているバージョンを見る</h2>
+    <p>「その他」タブのいちばん下に出ています。「プラグイン」の一覧にも出ます。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/screen-other.png" alt="「その他」タブ" class="lightbox-trigger" loading="lazy">
+        <figcaption>いちばん下に「バージョン」が出ます</figcaption>
+    </figure>
+
+    <h2 id="up">新しいバージョンに更新する</h2>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p>サイトの控え（バックアップ）を取ります。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p><a href="https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-published-last-updated-dates" target="_blank" rel="noopener">GitHub のページ</a>から、新しい ZIP を手に入れます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p><strong>「プラグイン」→「プラグインを追加」→「プラグインのアップロード」</strong>で、ZIP を選んで「今すぐインストール」を押します。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-body"><p>今のものと新しいものを比べる表が出ます。バージョンを確かめて、<strong>「アップロードしたもので現在のものを置き換える」</strong>を押します。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">5</span>
+        <div class="step-body"><p>設定画面を開き、設定が残っていることを確かめます。</p></div>
+    </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/update-compare.png" alt="入れ替えの確認の画面" class="lightbox-trigger" loading="lazy">
+        <figcaption>左が今のもの、右がアップロードしたもの。バージョンを見比べます</figcaption>
+    </figure>
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>入れたときとフォルダの名前が違う ZIP だと、比べる表が出ずに、別のプラグインとしてもう 1 つ入ります。両方を同時に有効にはできません。古いほうを停止してから、新しいほうを有効にしてください。設定は、そのまま引き継がれます。</p>
+    </div>
+
+    <h2 id="stop">停止する</h2>
+    <p>「プラグイン」の一覧で「無効化」を押すと止まります。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/setup-row-active.png" alt="有効なプラグインの行" class="lightbox-trigger" loading="lazy">
+        <figcaption>「無効化」を押します</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/update-stopped.png" alt="停止した後の記事" class="lightbox-trigger" loading="lazy">
+        <figcaption>自動で出ていた日付は、すべて消えます。記事の本文は変わりません</figcaption>
+    </figure>
+    <ul>
+        <li>設定は残ります。もう一度有効にすると、前と同じ見た目に戻ります。</li>
+        <li>本文に書いた<strong>ショートコードは、文字のまま見えるようになります</strong>。長く止めるときは、本文から消してください。</li>
+        <li>テーマに書いた PHP 関数は、<a href="php.html#steps">囲みの無い書き方</a>だとエラーになります。止める前に、テーマから外します。</li>
+    </ul>
+    <figure class="screenshot">
+        <img src="images/screenshots/update-raw.png" alt="停止した後のショートコード" class="lightbox-trigger" loading="lazy">
+        <figcaption>停止すると、[published_date] の文字がそのまま見えます</figcaption>
+    </figure>
+
+    <h2 id="uninstall">削除する</h2>
+    <p>削除する前に、設定を残すか消すかを決めます。「その他」タブの<strong>「削除するとき」</strong>で選びます。</p>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:42%;">「プラグインを削除したら、設定も消す」</th><th>削除した後</th></tr></thead>
+        <tbody>
+            <tr><td>チェックなし（最初の設定）</td><td>設定は残ります。入れ直すと、前の設定で動きます。</td></tr>
+            <tr><td>チェックあり</td><td>設定も消えます。入れ直すと、最初の設定に戻ります。</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/uninstall-off.png" alt="チェックなし" class="lightbox-trigger" loading="lazy">
+        <figcaption>設定を残すとき</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/uninstall-on.png" alt="チェックあり" class="lightbox-trigger" loading="lazy">
+        <figcaption>設定も消すとき。チェックを入れたら、必ず保存します</figcaption>
+    </figure>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p>必要なら、上のチェックを入れて<strong>「設定を保存」</strong>を押します。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>「プラグイン」の一覧で「無効化」を押します。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p>「削除」が出るので押し、確認の窓で進めます。</p></div>
+    </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/setup-row-inactive.png" alt="停止したプラグインの行" class="lightbox-trigger" loading="lazy">
+        <figcaption>停止すると「削除」が出ます</figcaption>
+    </figure>
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>チェックを入れて削除した設定は、元に戻せません。カスタムCSS も消えるので、使っているときは先に写しておきます。</p>
+    </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/uninstall-help.png" alt="(i) を押したときの説明" class="lightbox-trigger" loading="lazy">
+        <figcaption>(i) を押すと、短い説明が出ます</figcaption>
+    </figure>
+    <div class="callout callout-note">
+        <div class="callout-title">「削除するとき」の (i) を押すと出る説明</div>
+        <p>チェックを入れて保存しておくと、「プラグイン」の画面でこのプラグインを削除したときに、この画面の設定もデータベースから消えます。停止しただけでは消えません。</p>
+    </div>
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>記事や、記事の公開日・更新日そのものは、停止しても削除しても変わりません。このプラグインは、WordPress が持っている日付を見せているだけです。</p>
+    </div>
+
+    <nav class="page-nav">
+        <a href="recipes.html" class="prev">目的別の設定例</a>
+        <a href="faq.html" class="next">よくある質問</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ショートコード - Kashiwazaki SEO Published &amp; Last Updated Dates マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Published Dates</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="first-check.html">最初に確かめること</a></li>
+        <li><a href="display-settings.html">設定画面の見方</a></li>
+        <li><a href="position.html">表示位置</a></li>
+        <li><a href="update-rule.html">更新日の表示条件</a></li>
+        <li><a href="post-types.html">対象投稿タイプ</a></li>
+        <li><a href="pattern.html">デザインパターン</a></li>
+        <li><a href="style.html">表示スタイル</a></li>
+        <li><a href="color.html">日付の色</a></li>
+        <li><a href="label.html">ラベル</a></li>
+        <li><a href="format.html">日付の書式</a></li>
+        <li><a href="css.html">カスタムCSS</a></li>
+        <li class="active"><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="php.html">PHP 関数</a></li>
+        <li><a href="schema.html">構造化データ</a></li>
+        <li><a href="fresh.html">記事を直したとき</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="update.html">更新・停止・削除</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>ショートコード</h1>
+    <p class="lead">本文の好きな場所に、日付を出すための短い書き方です。「ショートコード・PHP」タブからコピーして使います。</p>
+
+    <p>このページの内容:</p>
+    <ul>
+        <li><a href="#steps">使い方</a></li>
+        <li><a href="#three">3 つのショートコード</a></li>
+        <li><a href="#ready">画面からコピーできる 6 つ</a></li>
+        <li><a href="#options">細かい指定</a></li>
+        <li><a href="#hide">更新日が何も出ないとき</a></li>
+        <li><a href="#diff">自動の表示との違い</a></li>
+        <li><a href="#note">注意</a></li>
+    </ul>
+    <figure class="screenshot">
+        <img src="images/screenshots/sc-table.png" alt="ショートコードの一覧" class="lightbox-trigger" loading="lazy">
+        <figcaption>「ショートコード・PHP」タブの上の表</figcaption>
+    </figure>
+    <p>記事の本文やウィジェットに貼ると、その場所に日付が出ます。</p>
+
+    <h2 id="steps">使い方</h2>
+    <figure class="infographic">
+        <img src="images/infographics/shortcode.png" alt="ショートコードの使い方" class="lightbox-trigger" style="cursor:zoom-in;" loading="lazy">
+        <figcaption>コピーして本文に貼ると、その場所に日付が出ます</figcaption>
+    </figure>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p>「ショートコード・PHP」タブで、使いたい書き方の<strong>「コピー」</strong>を押します。ボタンが「コピーしました」に変わります。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>記事の編集画面で、日付を出したい場所に<strong>「ショートコード」ブロック</strong>を入れます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p>ブロックの中に貼り付けて、記事を保存します。</p></div>
+    </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/sc-copied.png" alt="コピーしたところ" class="lightbox-trigger" loading="lazy">
+        <figcaption>押すと「コピーしました」に変わります</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/sc-editor.png" alt="編集画面に貼ったところ" class="lightbox-trigger" loading="lazy">
+        <figcaption>編集画面では、ショートコードの文字のまま見えます</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/sc-front.png" alt="公開したページ" class="lightbox-trigger" loading="lazy">
+        <figcaption>公開したページでは、日付に変わります</figcaption>
+    </figure>
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>文章の途中に、そのまま書くこともできます。ウィジェットに貼ると、サイドバーなどにも出せます。</p>
+    </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/sc-inline.png" alt="文章の途中に書いた例" class="lightbox-trigger" loading="lazy">
+        <figcaption>文章の途中に書いた例: この記事は、[updated_date label="最終更新" icon="false"] に見直しました。</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/sc-widget.png" alt="ウィジェットに貼った例" class="lightbox-trigger" loading="lazy">
+        <figcaption>ウィジェットに貼った例。記事の外にも出せます</figcaption>
+    </figure>
+
+    <h2 id="three">3 つのショートコード</h2>
+
+    <h3>[published_date]　公開日</h3>
+    <figure class="screenshot">
+        <img src="images/screenshots/sc-1.png" alt="公開日のショートコードの表示" class="lightbox-trigger" loading="lazy">
+        <figcaption>[published_date] の表示</figcaption>
+    </figure>
+
+    <h3>[updated_date]　更新日</h3>
+    <figure class="screenshot">
+        <img src="images/screenshots/sc-2.png" alt="更新日のショートコードの表示" class="lightbox-trigger" loading="lazy">
+        <figcaption>[updated_date] の表示</figcaption>
+    </figure>
+
+    <h3>[publish_update_dates]　更新日と公開日の両方</h3>
+    <figure class="screenshot">
+        <img src="images/screenshots/sc-3.png" alt="両方のショートコードの表示" class="lightbox-trigger" loading="lazy">
+        <figcaption>[publish_update_dates] の表示。更新日がまだ無い記事では、公開日だけになります</figcaption>
+    </figure>
+
+    <h2 id="ready">画面からコピーできる 6 つ</h2>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:44%;">表示するもの</th><th>書き方</th></tr></thead>
+        <tbody>
+            <tr><td>公開日</td><td><code>[published_date]</code></td></tr>
+            <tr><td>更新日</td><td><code>[updated_date]</code></td></tr>
+            <tr><td>更新日と公開日の両方</td><td><code>[publish_update_dates]</code></td></tr>
+            <tr><td>公開日（書式を指定・アイコンなし）</td><td><code>[published_date format="Y/m/d" icon="false"]</code></td></tr>
+            <tr><td>更新日（ラベルと CSS のクラスを指定）</td><td><code>[updated_date label="最終更新" class="my-date"]</code></td></tr>
+            <tr><td>更新日（公開から24時間以内の更新でも出す）</td><td><code>[updated_date hide_if_not_modified="false"]</code></td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h2 id="options">細かい指定</h2>
+    <p>かっこの中に書き足すと、その 1 か所だけ変えられます。書かなければ、設定画面の内容に従います。</p>
+    <div style="overflow-x:auto;">
+    <table style="min-width:600px;">
+        <thead><tr><th style="width:38%;">指定</th><th>意味</th><th>使えるもの</th></tr></thead>
+        <tbody>
+            <tr><td><code>format="Y/m/d"</code></td><td>日付の書き方。記号は<a href="format.html#custom">日付の書式</a>と同じです</td><td>公開日・更新日</td></tr>
+            <tr><td><code>icon="false"</code></td><td>アイコンを付けない</td><td>公開日・更新日</td></tr>
+            <tr><td><code>label="最終更新"</code></td><td>ラベルの文字を変える</td><td>公開日・更新日</td></tr>
+            <tr><td><code>label=""</code></td><td>ラベルを付けない</td><td>公開日・更新日</td></tr>
+            <tr><td><code>class="my-date"</code></td><td>CSS で使う名前を付ける</td><td>公開日・更新日</td></tr>
+            <tr><td><code>hide_if_not_modified="false"</code></td><td>公開から24時間以内の直しでも、更新日を出す</td><td>更新日だけ</td></tr>
+            <tr><td><code>separator="／"</code></td><td>2 つの日付の間の区切り（何も書かなければ「|」）</td><td>両方を出すものだけ</td></tr>
+            <tr><td><code>wrapper_class="my-dates"</code></td><td>全体に、CSS で使う名前を付ける</td><td>両方を出すものだけ</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/sc-4.png" alt="書式を変えた例" class="lightbox-trigger" loading="lazy">
+        <figcaption>[published_date format="Y/m/d" icon="false"]</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/sc-5.png" alt="ラベルを変えた例" class="lightbox-trigger" loading="lazy">
+        <figcaption>[updated_date label="最終更新" class="my-date"]</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/sc-6.png" alt="区切りを変えた例" class="lightbox-trigger" loading="lazy">
+        <figcaption>[publish_update_dates separator="／"]</figcaption>
+    </figure>
+    <p>付けた名前に、<a href="css.html">カスタムCSS</a>で色を付けた例です。</p>
+    <pre><code>.my-date { background: #fff7ed; }</code></pre>
+    <figure class="screenshot">
+        <img src="images/screenshots/css-shortcode.png" alt="名前に色を付けた例" class="lightbox-trigger" loading="lazy">
+        <figcaption>my-date に背景の色を付けたところ</figcaption>
+    </figure>
+
+    <h2 id="hide">更新日が何も出ないとき</h2>
+    <p>[updated_date] は、設定画面の<a href="update-rule.html">更新日の表示条件</a>に従います。公開から24時間以内に直しただけの記事では、何も出ません。いつも出したいときは、<code>hide_if_not_modified="false"</code> を付けます。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/sc-7.png" alt="指定の有無の違い" class="lightbox-trigger" loading="lazy">
+        <figcaption>公開した日のうちに直した記事。指定が無いと何も出ず、指定すると出ます</figcaption>
+    </figure>
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>「この記事は、[updated_date] に見直しました」のように文章の途中で使うと、更新日が出ない記事では、文章が途中で抜けて見えます。こう書くときは <code>hide_if_not_modified="false"</code> を付けてください。</p>
+    </div>
+
+    <h2 id="diff">自動の表示との違い</h2>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:50%;">設定画面の項目</th><th>ショートコードに効くか</th></tr></thead>
+        <tbody>
+            <tr><td>ラベル、日付の書式、時刻、更新日の表示条件、カスタムCSS</td><td>効きます</td></tr>
+            <tr><td>表示位置、対象投稿タイプ</td><td>関係ありません。書いた所に必ず出ます</td></tr>
+            <tr><td>デザインパターン、表示スタイル、日付の色</td><td>効きません。いつも小さな灰色の札で出ます</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <div class="callout callout-tip">
+        <div class="callout-title">おすすめ</div>
+        <p>ショートコードだけで日付を出すときは、<a href="position.html#none">表示位置</a>を「自動表示しない」にします。そのままだと、自動の日付と 2 重になります。</p>
+    </div>
+
+    <h2 id="note">注意</h2>
+    <ul>
+        <li>ショートコードは、開いている記事の日付を出します。トップページなど、記事ではない場所に貼ると、思っていた記事の日付にならないことがあります。</li>
+        <li>プラグインを止めると、ショートコードの文字がそのまま見えるようになります（<a href="update.html#stop">停止するとき</a>）。</li>
+    </ul>
+
+    <nav class="page-nav">
+        <a href="css.html" class="prev">カスタムCSS</a>
+        <a href="php.html" class="next">PHP 関数</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カスタムCSS - Kashiwazaki SEO Published &amp; Last Updated Dates マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Published Dates</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="first-check.html">最初に確かめること</a></li>
+        <li><a href="display-settings.html">設定画面の見方</a></li>
+        <li><a href="position.html">表示位置</a></li>
+        <li><a href="update-rule.html">更新日の表示条件</a></li>
+        <li><a href="post-types.html">対象投稿タイプ</a></li>
+        <li><a href="pattern.html">デザインパターン</a></li>
+        <li><a href="style.html">表示スタイル</a></li>
+        <li><a href="color.html">日付の色</a></li>
+        <li><a href="label.html">ラベル</a></li>
+        <li><a href="format.html">日付の書式</a></li>
+        <li class="active"><a href="css.html">カスタムCSS</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="php.html">PHP 関数</a></li>
+        <li><a href="schema.html">構造化データ</a></li>
+        <li><a href="fresh.html">記事を直したとき</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="update.html">更新・停止・削除</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>カスタムCSS</h1>
+    <p class="lead">デザインパターンや色の設定だけでは足りないときに、CSS を書いて見た目を変えます。「デザイン」タブのいちばん下の項目です。</p>
+
+    <p>このページの内容:</p>
+    <ul>
+        <li><a href="#steps">使い方</a></li>
+        <li><a href="#examples">そのまま使える例</a></li>
+        <li><a href="#names">指定に使う名前</a></li>
+        <li><a href="#trouble">効かないとき</a></li>
+        <li><a href="#help">画面の説明</a></li>
+    </ul>
+    <figure class="screenshot">
+        <img src="images/screenshots/css-row.png" alt="カスタムCSS の項目" class="lightbox-trigger" loading="lazy">
+        <figcaption>何も書かなければ、何も変わりません</figcaption>
+    </figure>
+    <figure class="infographic">
+        <img src="images/infographics/css.png" alt="カスタムCSS の役割" class="lightbox-trigger" style="cursor:zoom-in;" loading="lazy">
+        <figcaption>元の見た目に、書いた分だけを足します</figcaption>
+    </figure>
+
+    <h2 id="steps">使い方</h2>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p>下の例から、使いたいものをコピーします。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>「カスタムCSS」の欄に貼ります。いくつ貼ってもかまいません。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p>画面の下の<strong>「設定を保存」</strong>を押します。上に「設定を保存しました。」と出れば完了です。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-body"><p>公開中の記事を開いて確かめます。上の見本には反映されません。</p></div>
+    </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/css-row-filled.png" alt="CSS を書いたところ" class="lightbox-trigger" loading="lazy">
+        <figcaption>CSS を書いたところ</figcaption>
+    </figure>
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>ここに書いた CSS は、サイトの全部のページに読み込まれます。&lt;style&gt; のタグは要りません。</p>
+    </div>
+
+    <h2 id="examples">そのまま使える例</h2>
+    <figure class="screenshot">
+        <img src="images/screenshots/css-before.png" alt="CSS を書く前" class="lightbox-trigger" loading="lazy">
+        <figcaption>書く前の表示。ここから、どう変わるかを見てください</figcaption>
+    </figure>
+
+    <h3>文字を大きくする</h3>
+    <pre><code>.ksplud-date { font-size: 17px; }
+.ksplud-label { font-size: 16px; }</code></pre>
+    <figure class="screenshot">
+        <img src="images/screenshots/css-big.png" alt="文字を大きくした例" class="lightbox-trigger" loading="lazy">
+        <figcaption>上が日付、下がラベルの大きさです</figcaption>
+    </figure>
+
+    <h3>右に寄せる</h3>
+    <pre><code>.ksplud-dates-wrapper { justify-content: flex-end; }</code></pre>
+    <figure class="screenshot">
+        <img src="images/screenshots/css-right.png" alt="右に寄せた例" class="lightbox-trigger" loading="lazy">
+        <figcaption>パソコンの幅で、右に寄ります</figcaption>
+    </figure>
+
+    <h3 id="nofade">公開日を薄くしない</h3>
+    <pre><code>.ksplud-both-dates .ksplud-date-published { opacity: 1; }</code></pre>
+    <figure class="screenshot">
+        <img src="images/screenshots/css-nofade.png" alt="公開日を薄くしない例" class="lightbox-trigger" loading="lazy">
+        <figcaption>2 つが同じ濃さになります</figcaption>
+    </figure>
+
+    <h3>更新日に背景の色を付ける</h3>
+    <pre><code>.ksplud-date-updated { background: #fff7ed; }</code></pre>
+    <figure class="screenshot">
+        <img src="images/screenshots/css-bg.png" alt="更新日に背景を付けた例" class="lightbox-trigger" loading="lazy">
+        <figcaption>更新日だけが、うすいオレンジの地になります</figcaption>
+    </figure>
+
+    <h3>角を四角くして、影を消す</h3>
+    <pre><code>.ksplud-date { border-radius: 0; box-shadow: none; }</code></pre>
+    <figure class="screenshot">
+        <img src="images/screenshots/css-square.png" alt="四角くした例" class="lightbox-trigger" loading="lazy">
+        <figcaption>バッジスタイルの形を四角にした例です</figcaption>
+    </figure>
+
+    <h3>日付の文字だけを黒くする</h3>
+    <pre><code>published-date,
+updated-date { color: #222222 !important; }</code></pre>
+    <figure class="screenshot">
+        <img src="images/screenshots/css-black.png" alt="日付だけを黒くした例" class="lightbox-trigger" loading="lazy">
+        <figcaption>アイコンとラベルの色は残ります</figcaption>
+    </figure>
+
+    <h3 id="order">公開日を先に出す</h3>
+    <pre><code>.ksplud-date-published { order: -1; }</code></pre>
+    <figure class="screenshot">
+        <img src="images/screenshots/css-order.png" alt="公開日を先に出した例" class="lightbox-trigger" loading="lazy">
+        <figcaption>公開日が左になります</figcaption>
+    </figure>
+
+    <h2 id="names">指定に使う名前</h2>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:40%;">名前</th><th>指すもの</th></tr></thead>
+        <tbody>
+            <tr><td><code>.ksplud-dates-wrapper</code></td><td>日付 2 つを囲む全体</td></tr>
+            <tr><td><code>.ksplud-date</code></td><td>日付の札 1 つ（公開日・更新日の両方）</td></tr>
+            <tr><td><code>.ksplud-date-published</code></td><td>公開日の札</td></tr>
+            <tr><td><code>.ksplud-date-updated</code></td><td>更新日の札</td></tr>
+            <tr><td><code>.ksplud-both-dates</code></td><td>2 つとも出ているときの全体</td></tr>
+            <tr><td><code>.ksplud-icon</code></td><td>アイコン</td></tr>
+            <tr><td><code>.ksplud-label</code></td><td>ラベルの文字</td></tr>
+            <tr><td><code>published-date</code> / <code>updated-date</code></td><td>日付の文字（先頭に「.」を付けません）</td></tr>
+            <tr><td><code>.ksplud-shortcode-date</code></td><td>ショートコードで出した日付</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <p>色は、設定の色より優先させるために <code>!important</code> を付けます。</p>
+
+    <h2 id="trouble">効かないとき</h2>
+    <ul>
+        <li>保存した後、公開中の記事を再読み込みしたかを確かめます。</li>
+        <li>「{」と「}」、行の最後の「;」が抜けていないかを見ます。</li>
+        <li>キャッシュ系のプラグインを使っているときは、キャッシュを消します。</li>
+        <li>テーマの CSS が強いときは、行の最後の「;」の前に <code>!important</code> を付けます。</li>
+    </ul>
+    <p>元に戻すときは、欄を空にして保存します。</p>
+
+    <h2 id="help">画面の説明</h2>
+    <div class="callout callout-note">
+        <div class="callout-title">「カスタムCSS」の (i) を押すと出る説明</div>
+        <p>見た目をさらに変えたいときに、CSS を書きます。サイトの全ページに読み込まれます。上の見本には反映されないので、保存してから記事で確かめてください。</p>
+    </div>
+
+    <nav class="page-nav">
+        <a href="format.html" class="prev">日付の書式</a>
+        <a href="shortcode.html" class="next">ショートコード</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

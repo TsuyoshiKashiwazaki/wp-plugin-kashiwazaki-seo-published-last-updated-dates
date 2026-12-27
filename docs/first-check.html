@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最初に確かめること - Kashiwazaki SEO Published &amp; Last Updated Dates マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Published Dates</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li class="active"><a href="first-check.html">最初に確かめること</a></li>
+        <li><a href="display-settings.html">設定画面の見方</a></li>
+        <li><a href="position.html">表示位置</a></li>
+        <li><a href="update-rule.html">更新日の表示条件</a></li>
+        <li><a href="post-types.html">対象投稿タイプ</a></li>
+        <li><a href="pattern.html">デザインパターン</a></li>
+        <li><a href="style.html">表示スタイル</a></li>
+        <li><a href="color.html">日付の色</a></li>
+        <li><a href="label.html">ラベル</a></li>
+        <li><a href="format.html">日付の書式</a></li>
+        <li><a href="css.html">カスタムCSS</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="php.html">PHP 関数</a></li>
+        <li><a href="schema.html">構造化データ</a></li>
+        <li><a href="fresh.html">記事を直したとき</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="update.html">更新・停止・削除</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>最初に確かめること</h1>
+    <p class="lead">有効にしたあと、公開中のページで確かめておきたいことです。5 分ほどで終わります。</p>
+
+    <p>このページの内容:</p>
+    <ul>
+        <li><a href="#post">記事に日付が出ているか</a></li>
+        <li><a href="#dup">テーマの日付と重なっていないか</a></li>
+        <li><a href="#mobile">スマホで崩れていないか</a></li>
+        <li><a href="#page">固定ページは予定どおりか</a></li>
+        <li><a href="#updated">直した記事に更新日が出るか</a></li>
+        <li><a href="#cache">表示が変わらないとき</a></li>
+    </ul>
+    <figure class="infographic">
+        <img src="images/infographics/first-check.png" alt="確かめる 4 つのこと" class="lightbox-trigger" style="cursor:zoom-in;" loading="lazy">
+        <figcaption>上から順に確かめます</figcaption>
+    </figure>
+
+    <h2 id="post">記事に日付が出ているか</h2>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p>設定画面の上の<strong>「公開中の記事で表示を見る」</strong>を押します。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>日付が出る、いちばん新しい公開中の記事が、新しいタブで開きます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p>本文の前（または後ろ）に日付が出ていることを見ます。</p></div>
+    </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/screen-top.png" alt="設定画面の上のリンク" class="lightbox-trigger" loading="lazy">
+        <figcaption>「公開中の記事で表示を見る」で、すぐに確かめられます</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/position-both.png" alt="記事の表示" class="lightbox-trigger" loading="lazy">
+        <figcaption>最初の設定では、本文の前と後ろに出ます</figcaption>
+    </figure>
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>このリンクは、日付を出す設定の公開中の記事が 1 つも無いときと、表示位置が「自動表示しない」のときは出ません。</p>
+    </div>
+
+    <h2 id="dup">テーマの日付と重なっていないか</h2>
+    <p>題名の近くに、もともと日付を出すテーマもあります。そのままだと、日付が 2 種類並びます。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/theme-dup.png" alt="テーマの日付と並んだ例" class="lightbox-trigger" loading="lazy">
+        <figcaption>題名の下の「11月 1, 2026」はテーマの日付、その下の 2 つがこのプラグインの日付です</figcaption>
+    </figure>
+    <p>重なって見えるときは、どちらかを消します。</p>
+    <ul>
+        <li>テーマの側に「投稿日を表示する」のような設定があれば、オフにします。</li>
+        <li>テーマの日付を残すなら、このプラグインは「更新日」だけにします（<a href="post-types.html#columns">公開日・更新日の選び方</a>）。</li>
+    </ul>
+
+    <h2 id="mobile">スマホで崩れていないか</h2>
+    <p>幅のせまい画面では、日付が縦に並びます。スマホで 1 ページ開いて確かめてください。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/pattern-mobile.png" alt="スマホでの表示" class="lightbox-trigger" loading="lazy">
+        <figcaption>スマホでは、更新日と公開日が縦に並びます</figcaption>
+    </figure>
+
+    <h2 id="page">固定ページは予定どおりか</h2>
+    <p>最初の設定では、固定ページには日付が出ません。会社案内やお問い合わせのページを開いて、意図どおりかを見ます。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/types-page-off.png" alt="日付の出ない固定ページ" class="lightbox-trigger" loading="lazy">
+        <figcaption>固定ページは、選ばないかぎり日付が出ません</figcaption>
+    </figure>
+
+    <h2 id="updated">直した記事に更新日が出るか</h2>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p>公開から24時間より後に直したことのある記事を開きます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>「更新日」が出ていて、直した日になっていることを見ます。</p></div>
+    </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/rule-mint.png" alt="更新日の出た記事" class="lightbox-trigger" loading="lazy">
+        <figcaption>公開の 3 日後に直した記事。更新日が左に出ます</figcaption>
+    </figure>
+    <p>更新日が出ないときは、<a href="update-rule.html">更新日の表示条件</a>を見てください。</p>
+
+    <h2 id="cache">表示が変わらないとき</h2>
+    <p>キャッシュ系のプラグインやサーバーのキャッシュを使っていると、前のページが出続けることがあります。キャッシュを消してから、もう一度開いてください。</p>
+
+    <nav class="page-nav">
+        <a href="setup.html" class="prev">インストール・初期設定</a>
+        <a href="display-settings.html" class="next">設定画面の見方</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

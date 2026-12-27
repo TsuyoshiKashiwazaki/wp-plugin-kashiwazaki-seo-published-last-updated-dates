@@ -64,6 +64,10 @@ class KSPLUD_Settings {
             'date_format' => 'Y年n月j日',
             'show_time' => false,
             'custom_css' => '',
+            // プラグインを削除したときに、この設定も消すか
+            'delete_on_uninstall' => false,
+            // 記事を開くたびに、新しくなっていないかをブラウザに確かめさせるか
+            'always_revalidate' => true,
             'published_text' => '公開日',
             'updated_text' => '更新日',
             'icon_style' => 'default',
@@ -124,8 +128,32 @@ class KSPLUD_Settings {
         return (bool) $this->get_option('enable_schema', true);
     }
 
+    /**
+     * 日付の色。空や壊れた値が保存されていたら既定の色にする
+     */
+    public function get_date_color() {
+        $color = $this->get_option('date_color', '');
+        return is_string($color) && preg_match('/^#(?:[0-9a-f]{3}){1,2}$/i', $color) ? $color : '#0ea5e9';
+    }
+
+    /**
+     * カスタムCSS を <style> の中に出せる形にする。
+     *
+     * wp_strip_all_tags() は使わない (<style> ごと貼ると中の CSS まで消え、「(400px<width)」の後ろも消える)。
+     * タグの形をしたものだけを外し、最後に </style で抜け出せないようにする。
+     */
+    public static function clean_css($css) {
+        $css = str_replace("\0", '', (string) $css);
+        $css = (string) preg_replace('#</?[a-z!][^<>{}()]*>#i', '', $css);
+        return trim((string) preg_replace('#</(?=style)#i', '', $css));
+    }
+
     public function get_date_format() {
-        $format = $this->get_option('date_format', 'Y年n月j日');
+        $format = $this->get_option('date_format', '');
+        // 空のまま時刻を付けると、日付が消えて時刻だけになるため既定の書式にする
+        if (!is_string($format) || trim($format) === '') {
+            $format = 'Y年n月j日';
+        }
         if ($this->get_option('show_time', false)) {
             $format .= ' H:i';
         }

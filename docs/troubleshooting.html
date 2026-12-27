@@ -12,222 +12,204 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <h2 style="color:#fff;">Published Dates</h2>
-        <span class="version">v1.0.3</span>
-        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
     </div>
     <ul>
         <li><a href="index.html">概要</a></li>
         <li><a href="setup.html">インストール・初期設定</a></li>
-        <li><a href="display-settings.html">詳細設定</a></li>
+        <li><a href="first-check.html">最初に確かめること</a></li>
+        <li><a href="display-settings.html">設定画面の見方</a></li>
+        <li><a href="position.html">表示位置</a></li>
+        <li><a href="update-rule.html">更新日の表示条件</a></li>
+        <li><a href="post-types.html">対象投稿タイプ</a></li>
+        <li><a href="pattern.html">デザインパターン</a></li>
+        <li><a href="style.html">表示スタイル</a></li>
+        <li><a href="color.html">日付の色</a></li>
+        <li><a href="label.html">ラベル</a></li>
+        <li><a href="format.html">日付の書式</a></li>
+        <li><a href="css.html">カスタムCSS</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="php.html">PHP 関数</a></li>
+        <li><a href="schema.html">構造化データ</a></li>
+        <li><a href="fresh.html">記事を直したとき</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="update.html">更新・停止・削除</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
         <li class="active"><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
     </ul>
 </nav>
 
 <main class="content">
     <h1>トラブルシューティング</h1>
-    <p class="lead">Kashiwazaki SEO Published &amp; Last Updated Dates の使用中に発生しうる問題と対処法、動作要件、技術仕様について解説します。</p>
+    <p class="lead">困ったときに、症状から探せます。上から順に確かめてください。</p>
 
-    <h2>よくある問題と対処法</h2>
-
-    <h3>日付が表示されない</h3>
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">考えられる原因</th>
-                <th>対処法</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>プラグインが有効化されていない</td>
-                <td>管理画面の「プラグイン」一覧で、本プラグインが有効になっていることを確認してください。</td>
-            </tr>
-            <tr>
-                <td>該当の投稿タイプが無効になっている</td>
-                <td>設定画面で表示対象の投稿タイプが有効になっているか確認してください。</td>
-            </tr>
-            <tr>
-                <td>JavaScriptエラーが発生している</td>
-                <td>ブラウザの開発者ツール（F12）でコンソールエラーを確認してください。他のプラグインやテーマのJSとの競合が原因の場合があります。</td>
-            </tr>
-            <tr>
-                <td>キャッシュプラグインが古い出力を表示している</td>
-                <td>キャッシュプラグインのキャッシュをクリアしてください。</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h3>日付のスタイルが崩れる</h3>
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">考えられる原因</th>
-                <th>対処法</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>テーマのCSSとの競合</td>
-                <td>日付の見た目はプラグインの CSS で整えていますが、テーマのグローバルなスタイルが影響する場合があります。設定画面の「日付の色」「デザインパターン」を変えるか、「カスタムCSS」でテーマより強いセレクタのスタイルを指定してください（フォントの設定項目はありません）。</td>
-            </tr>
-            <tr>
-                <td>ブラウザがカスタム要素をサポートしていない</td>
-                <td>カスタム要素は IE11 ではサポートされません（日付の文字は表示されます）。モダンブラウザ（Chrome、Firefox、Safari、Edge）で確認してください。</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h3>JSON-LDが出力されない</h3>
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">考えられる原因</th>
-                <th>対処法</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>テーマが <code>wp_head()</code> を呼び出していない</td>
-                <td>テーマの <code>header.php</code> に <code>&lt;?php wp_head(); ?&gt;</code> が記述されていることを確認してください。</td>
-            </tr>
-            <tr>
-                <td>他のプラグインがJSON-LDを上書きしている</td>
-                <td>他のSEOプラグインのJSON-LD出力と重複がないか確認してください。</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h3>更新日が表示されない（公開日のみ表示される）</h3>
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">考えられる原因</th>
-                <th>対処法</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>投稿が更新されていない・公開直後の更新</td>
-                <td>公開後に更新されていない投稿では、更新日は表示されません。設定画面の「公開直後の場合は更新日を表示しない」がオンのときは、公開から 24 時間以内の更新も表示されません（「更新日を表示」だけを選んだ投稿タイプでは、代わりに最終更新日時を 1 つ表示します）。</td>
-            </tr>
-            <tr>
-                <td>更新日の表示設定が無効</td>
-                <td>設定画面で「更新日の表示」が有効になっているか確認してください。</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="callout callout-tip">
-        <div class="callout-title">ヒント</div>
-        <p>問題が解決しない場合は、一度プラグインを無効化してから再有効化してみてください。設定値はデータベースに保持されるため、再有効化後も設定は維持されます。</p>
-    </div>
-
-    <h2>動作要件</h2>
-
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">項目</th>
-                <th>要件</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>WordPress</td>
-                <td>5.0 以上</td>
-            </tr>
-            <tr>
-                <td>PHP</td>
-                <td>7.2 以上</td>
-            </tr>
-            <tr>
-                <td>対応ブラウザ</td>
-                <td>Chrome、Firefox、Safari、Edge（最新版）</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h2>技術仕様</h2>
-
+    <p>このページの内容:</p>
     <ul>
-        <li><strong>データ保存:</strong> wp_options (ksplud_settings)</li>
-        <li><strong>カスタムテーブル:</strong> なし</li>
-        <li><strong>外部通信:</strong> なし</li>
-        <li><strong>Cronイベント:</strong> なし</li>
-        <li><strong>メール送信:</strong> なし</li>
-        <li><strong>フロントエンド:</strong> CSS 約 8.5KB、JS 約 5.5KB（カスタム要素定義）</li>
-        <li><strong>HTTP ヘッダー:</strong> 対象の個別ページに Last-Modified を出力</li>
+        <li><a href="#nodate">日付が出ない</a></li>
+        <li><a href="#noupdate">更新日だけが出ない</a></li>
+        <li><a href="#double">日付が 2 つずつ出る</a></li>
+        <li><a href="#style">見た目が崩れる・色が変わらない</a></li>
+        <li><a href="#old">記事を直したのに、古いページが出る</a></li>
+        <li><a href="#slow">入れてから表示が遅くなった</a></li>
+        <li><a href="#time">日付や時刻がずれている</a></li>
+        <li><a href="#timetwice">時刻が 2 回出る</a></li>
+        <li><a href="#nosave">設定が保存できない</a></li>
+        <li><a href="#raw">[published_date] などの文字がそのまま見える</a></li>
+        <li><a href="#nocopy">「コピーできません」と出る</a></li>
+        <li><a href="#nolink">「公開中の記事で表示を見る」が無い</a></li>
+        <li><a href="#schema">構造化データが見つからない</a></li>
+        <li><a href="#last">それでも直らないとき</a></li>
     </ul>
+    <figure class="infographic">
+        <img src="images/infographics/trouble.png" alt="日付が出ないときの確かめ方" class="lightbox-trigger" style="cursor:zoom-in;" loading="lazy">
+        <figcaption>日付が出ないときは、この順に見ます</figcaption>
+    </figure>
 
-    <h2>アーキテクチャ</h2>
-
-    <p>Kashiwazaki SEO Published &amp; Last Updated Dates は以下のコンポーネントで構成されています。</p>
-
-    <h3>フロントエンド</h3>
-    <ul>
-        <li>サーバーが出力する HTML では、日付をカスタム要素 <code>&lt;published-date&gt;</code> / <code>&lt;updated-date&gt;</code> で囲む（<code>datetime</code> 属性にサイトのタイムゾーン付きの日時）</li>
-        <li>CSS（約 8.5KB）で4種類のデザインパターンを実装</li>
-        <li>JavaScript（約 5.5KB）は、カスタム要素を定義したうえで、ページの読み込みの約 0.1 秒後に <code>&lt;published-date&gt;</code> / <code>&lt;updated-date&gt;</code> を <code>&lt;span class="ksplud-published-date-fallback"&gt;</code> / <code>&lt;span class="ksplud-updated-date-fallback"&gt;</code> に置き換える（日時は <code>data-datetime</code> 属性に移る）。ブラウザの開発者ツールで見える表示後の要素はこの span です</li>
-        <li>DigitalDocument + CreateAction/UpdateAction JSON-LD を <code>&lt;head&gt;</code> 内にインライン出力</li>
-    </ul>
-
-    <h3>バックエンド</h3>
-    <ul>
-        <li>設定データは <code>wp_options</code> テーブルに <code>ksplud_settings</code> キーで保存</li>
-        <li><code>the_content</code> フィルターを使用してコンテンツの前後に日付要素を挿入</li>
-        <li>投稿タイプごとの表示制御はバックエンドで処理</li>
-    </ul>
-
-    <h3>日付表示フロー</h3>
-
+    <h2 id="nodate">日付が出ない</h2>
     <div class="step">
         <span class="step-number">1</span>
-        <div class="step-body">
-            <p><code>the_content</code> フィルターで投稿コンテンツの出力時に処理が呼び出されます。</p>
-        </div>
+        <div class="step-body"><p>「プラグイン」の一覧で、有効になっているかを見ます。「無効化」と出ていれば有効です。</p></div>
     </div>
-
     <div class="step">
         <span class="step-number">2</span>
-        <div class="step-body">
-            <p>現在の投稿タイプが表示対象かどうかを確認します。対象外の場合はそのままコンテンツを返します。</p>
-        </div>
+        <div class="step-body"><p>「表示する場所」タブの「対象投稿タイプ」で、その記事の種類の左のチェックと、「公開日」か「更新日」のチェックが入っているかを見ます。</p></div>
     </div>
-
     <div class="step">
         <span class="step-number">3</span>
-        <div class="step-body">
-            <p>投稿の公開日・更新日を取得し、設定に基づいて <code>&lt;published-date&gt;</code> / <code>&lt;updated-date&gt;</code> を含む HTML を生成します。</p>
-        </div>
+        <div class="step-body"><p>「表示位置」が「自動表示しない」になっていないかを見ます。</p></div>
     </div>
-
     <div class="step">
         <span class="step-number">4</span>
-        <div class="step-body">
-            <p>設定された表示位置（前・後・前後）に応じてカスタム要素をコンテンツに挿入します。</p>
-        </div>
+        <div class="step-body"><p>キャッシュを消して、記事を開き直します。</p></div>
     </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/types-default.png" alt="対象投稿タイプの表" class="lightbox-trigger" loading="lazy">
+        <figcaption>薄い色の行の種類には、日付が出ません</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/position-set-none.png" alt="自動表示しないの案内" class="lightbox-trigger" loading="lazy">
+        <figcaption>「日付は自動では出ません。」と出ていたら、自動の表示は止まっています</figcaption>
+    </figure>
+    <p>それでも出ないときは、テーマが本文を特別な方法で出している場合があります。本文に<a href="shortcode.html">ショートコード</a>を書くか、テーマに <a href="php.html">PHP 関数</a>を書いてください。</p>
 
+    <h2 id="noupdate">更新日だけが出ない</h2>
+    <ul>
+        <li>公開から24時間以内に直しただけの記事では出ません。→ <a href="update-rule.html">更新日の表示条件</a></li>
+        <li>「対象投稿タイプ」の表で、「更新日」のチェックが外れていないかを見ます。</li>
+        <li>記事を公開した後に、一度も直していないかを確かめます。</li>
+    </ul>
+    <figure class="screenshot">
+        <img src="images/screenshots/rule-basil-on.png" alt="更新日の出ない記事" class="lightbox-trigger" loading="lazy">
+        <figcaption>公開した日のうちに直した記事では、公開日だけが出ます</figcaption>
+    </figure>
+
+    <h2 id="double">日付が 2 つずつ出る</h2>
+    <div style="overflow-x:auto;">
+    <table style="min-width:600px;">
+        <thead><tr><th style="width:26%;">見え方</th><th>原因</th><th>直し方</th></tr></thead>
+        <tbody>
+            <tr><td>本文の前と後ろに同じ日付</td><td>表示位置が「記事の前後両方」</td><td><a href="position.html">表示位置</a>を「記事の前」か「記事の後」にする</td></tr>
+            <tr><td>題名の近くに、形の違う日付</td><td>テーマが日付を出している</td><td><a href="first-check.html#dup">テーマの日付と重なるとき</a>を見る</td></tr>
+            <tr><td>札の形と、灰色の札</td><td>自動の表示とショートコードの両方</td><td>表示位置を「自動表示しない」にするか、ショートコードを消す</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/theme-dup.png" alt="テーマの日付と並んだ例" class="lightbox-trigger" loading="lazy">
+        <figcaption>上がテーマの日付、下がこのプラグインの日付です</figcaption>
+    </figure>
+
+    <h2 id="style">見た目が崩れる・色が変わらない</h2>
+    <ul>
+        <li>保存した後に、記事を再読み込みします。</li>
+        <li>キャッシュ系のプラグインの「CSS をまとめる」機能を使っているときは、そのキャッシュも消します。</li>
+        <li>ショートコードの日付には、色とデザインの設定は効きません。</li>
+        <li>テーマの CSS が影響しているときは、<a href="css.html">カスタムCSS</a>で上書きします。</li>
+    </ul>
+
+    <h2 id="old">記事を直したのに、古いページが出る</h2>
     <div class="step">
-        <span class="step-number">5</span>
-        <div class="step-body">
-            <p>同時に <code>wp_head</code> アクションで DigitalDocument + CreateAction/UpdateAction の JSON-LD を、<code>template_redirect</code> アクションで Last-Modified ヘッダーを出力します。</p>
-        </div>
+        <span class="step-number">1</span>
+        <div class="step-body"><p>「その他」タブで「前に見た人にも、いつも新しいページを出す」にチェックが入っているかを見ます。</p></div>
     </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>キャッシュ系のプラグインと、サーバーのキャッシュを消します。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p>別のブラウザか、シークレットウィンドウで開いてみます。新しいページが出れば、元のブラウザに古いページが残っているだけです。</p></div>
+    </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/fresh-on.png" alt="記事を直したときの項目" class="lightbox-trigger" loading="lazy">
+        <figcaption>チェックが入っているかを見ます</figcaption>
+    </figure>
 
-    <div class="callout callout-note">
-        <div class="callout-title">補足</div>
-        <p>カスタムテーブルや Cron イベントは使用しません。データベースに保存するのは <code>wp_options</code> の <code>ksplud_settings</code> だけです。プラグインを削除してもこの設定値は自動では消えないので、完全に消したい場合は手動で削除してください（再インストール時は保存済みの設定が使われます）。</p>
+    <h2 id="slow">入れてから表示が遅くなった</h2>
+    <p>サーバーの側でページをためて速くしているサイトでは、上の「いつも新しいページを出す」のチェックを外すと戻ることがあります。→ <a href="fresh.html#off">外したほうがよいとき</a></p>
+
+    <h2 id="time">日付や時刻がずれている</h2>
+    <p>WordPress の「設定」→「一般」の「タイムゾーン」が、サイトの国に合っているかを見ます。日本なら「東京」です。公開した後にタイムゾーンを変えたサイトでは、前の記事の時刻がずれることがあります。</p>
+
+    <h2 id="timetwice">時刻が 2 回出る</h2>
+    <p>「日付の書式」に自分で時刻の記号（H や i）を書いて、さらに「時刻も表示する」にもチェックを入れています。どちらか 1 つにします。→ <a href="format.html#time">時刻も表示する</a></p>
+
+    <h2 id="nosave">設定が保存できない</h2>
+    <p>赤い文字で「投稿タイプを1つ以上選んでください。」と出ているときは、「対象投稿タイプ」で 1 つ以上を選んでから保存します。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/types-error.png" alt="保存できないときの案内" class="lightbox-trigger" loading="lazy">
+        <figcaption>この案内が出ているあいだは、保存されません</figcaption>
+    </figure>
+
+    <h2 id="raw">[published_date] などの文字がそのまま見える</h2>
+    <ul>
+        <li>プラグインが止まっていないかを見ます。</li>
+        <li>かっこが全角の「［］」になっていないかを見ます。半角の [ ] で書きます。</li>
+        <li>つづりを確かめます。「コピー」のボタンで写すと確実です。</li>
+        <li>コードを見せるためのブロックに貼っていないかを見ます。「ショートコード」ブロックか、ふつうの段落に貼ります。</li>
+    </ul>
+    <figure class="screenshot">
+        <img src="images/screenshots/update-raw.png" alt="文字のまま見える例" class="lightbox-trigger" loading="lazy">
+        <figcaption>プラグインが止まっているときの見え方</figcaption>
+    </figure>
+
+    <h2 id="nocopy">「コピーできません」と出る</h2>
+    <p>ブラウザがコピーを許していないときに出ます。表の中の書き方を、マウスで選んでコピーしてください。</p>
+
+    <h2 id="nolink">「公開中の記事で表示を見る」が無い</h2>
+    <p>日付を出す設定の公開中の記事が 1 つも無いか、表示位置が「自動表示しない」です。記事を直接開いて確かめてください。</p>
+
+    <h2 id="schema">構造化データが見つからない</h2>
+    <ul>
+        <li>「その他」タブの「日付の構造化データを出力する」にチェックが入っているかを見ます。</li>
+        <li>「対象投稿タイプ」で選んだ種類の記事を開いているかを確かめます。トップページや一覧には入りません。</li>
+        <li>キャッシュを消してから、もう一度ソースを見ます。</li>
+    </ul>
+
+    <h2 id="last">それでも直らないとき</h2>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p>ほかのプラグインを 1 つずつ止めて、変わるかを見ます。変われば、そのプラグインとの組み合わせが原因です。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>テーマを WordPress の標準のものに一時的に変えて、出るかを見ます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p>どちらも、公開中のサイトではなく、試すためのサイトで行うと安全です。</p></div>
     </div>
 
     <nav class="page-nav">
-        <a href="display-settings.html" class="prev">&laquo; 詳細設定</a>
-        <span></span>
+        <a href="faq.html" class="prev">よくある質問</a>
+        <a href="glossary.html" class="next">用語集</a>
     </nav>
 
     <footer class="manual-footer">
         <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.3</p>
+        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.4</p>
     </footer>
 </main>
 

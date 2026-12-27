@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>よくある質問 - Kashiwazaki SEO Published &amp; Last Updated Dates マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Published Dates</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="first-check.html">最初に確かめること</a></li>
+        <li><a href="display-settings.html">設定画面の見方</a></li>
+        <li><a href="position.html">表示位置</a></li>
+        <li><a href="update-rule.html">更新日の表示条件</a></li>
+        <li><a href="post-types.html">対象投稿タイプ</a></li>
+        <li><a href="pattern.html">デザインパターン</a></li>
+        <li><a href="style.html">表示スタイル</a></li>
+        <li><a href="color.html">日付の色</a></li>
+        <li><a href="label.html">ラベル</a></li>
+        <li><a href="format.html">日付の書式</a></li>
+        <li><a href="css.html">カスタムCSS</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="php.html">PHP 関数</a></li>
+        <li><a href="schema.html">構造化データ</a></li>
+        <li><a href="fresh.html">記事を直したとき</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="update.html">更新・停止・削除</a></li>
+        <li class="active"><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>よくある質問</h1>
+    <p class="lead">使っていてよく出てくる疑問への答えです。</p>
+
+    <p>このページの内容:</p>
+    <ul>
+        <li><a href="#basic">はじめに</a></li>
+        <li><a href="#date">日付</a></li>
+        <li><a href="#look">見た目</a></li>
+        <li><a href="#seo">検索</a></li>
+        <li><a href="#speed">動作</a></li>
+    </ul>
+
+    <h2 id="basic">はじめに</h2>
+
+    <h3>有効にするだけで使えますか</h3>
+    <p>使えます。有効にすると、投稿の本文の前と後ろに日付が出ます。</p>
+
+    <h3>公開日や更新日を、このプラグインで書き換えられますか</h3>
+    <p>できません。WordPress が持っている日付を、そのまま表示します。公開日は、記事の編集画面の「公開」の日時で変えられます。</p>
+
+    <h3>1 つの記事だけ、日付を消せますか</h3>
+    <p>記事ごとに切り替える項目はありません。数が少ないときは、表示位置を「自動表示しない」にして、出したい記事にだけ<a href="shortcode.html">ショートコード</a>を書く方法があります。</p>
+
+    <h2 id="date">日付</h2>
+
+    <h3>更新日が出ない記事があります</h3>
+    <p>まだ直していない記事か、公開から24時間以内に直しただけの記事です。<a href="update-rule.html">更新日の表示条件</a>で変えられます。</p>
+
+    <h3>文章を変えていないのに、更新日が変わりました</h3>
+    <p>編集画面で保存すると、内容が同じでも WordPress が更新日を変えることがあります。ほかのプラグインが記事を保存したときも変わります。</p>
+
+    <h3>予約投稿でも正しく出ますか</h3>
+    <p>出ます。公開日には、予約して公開された日時が出ます。公開前の保存の日時が、更新日として出ることはありません。</p>
+
+    <h3>更新日を公開日より後ろに並べられますか</h3>
+    <p>設定の項目はありませんが、<a href="css.html#order">カスタムCSS の例</a>を貼ると並びを逆にできます。</p>
+
+    <h2 id="look">見た目</h2>
+
+    <h3>投稿と固定ページで、デザインを変えられますか</h3>
+    <p>設定画面では変えられません。デザインの設定は、全部の種類で共通です。種類ごとに変えられるのは、公開日・更新日を出すかどうかです。</p>
+
+    <h3>色が薄くて読みにくいです</h3>
+    <p><a href="color.html">日付の色</a>を、紺色や濃い灰色などの濃い色に変えてください。公開日が薄いのは、更新日と並べたときの見せ方です。<a href="css.html#nofade">薄くしない書き方</a>もあります。</p>
+
+    <h3>記事の一覧にも日付を出せますか</h3>
+    <p>自動では出ません。テーマに <a href="php.html#list">PHP 関数</a>を書くと出せます。</p>
+
+    <h2 id="seo">検索</h2>
+
+    <h3>入れると検索の順位が上がりますか</h3>
+    <p>順位が上がるとは言えません。いつの情報かを、読む人と検索エンジンに分かりやすく伝えるための道具です。</p>
+
+    <h3>ほかの SEO プラグインと一緒に使えますか</h3>
+    <p>使えます。構造化データは、ほかのプラグインが出すものとは別の種類で加えるので、上書きしません。日付のデータが 2 か所に入るのが気になるときは、<a href="schema.html">構造化データ</a>のチェックを外します。</p>
+
+    <h2 id="speed">動作</h2>
+
+    <h3>サイトは重くなりませんか</h3>
+    <p>ページに読み込むのは、小さな CSS のファイル 1 つです。JavaScript は使わず、外のサービスとも通信しません。サーバーでページをためて速くしているサイトでは、<a href="fresh.html#off">記事を直したときの設定</a>を外したほうが速いことがあります。</p>
+
+    <h3>複数のサイトで、設定を使い回せますか</h3>
+    <p>設定を書き出す機能はありません。サイトごとに同じ項目を選んでください。</p>
+
+    <nav class="page-nav">
+        <a href="update.html" class="prev">更新・停止・削除</a>
+        <a href="troubleshooting.html" class="next">トラブルシューティング</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

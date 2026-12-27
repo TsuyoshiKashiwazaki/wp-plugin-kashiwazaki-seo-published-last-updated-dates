@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>記事を直したとき - Kashiwazaki SEO Published &amp; Last Updated Dates マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Published Dates</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="first-check.html">最初に確かめること</a></li>
+        <li><a href="display-settings.html">設定画面の見方</a></li>
+        <li><a href="position.html">表示位置</a></li>
+        <li><a href="update-rule.html">更新日の表示条件</a></li>
+        <li><a href="post-types.html">対象投稿タイプ</a></li>
+        <li><a href="pattern.html">デザインパターン</a></li>
+        <li><a href="style.html">表示スタイル</a></li>
+        <li><a href="color.html">日付の色</a></li>
+        <li><a href="label.html">ラベル</a></li>
+        <li><a href="format.html">日付の書式</a></li>
+        <li><a href="css.html">カスタムCSS</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="php.html">PHP 関数</a></li>
+        <li><a href="schema.html">構造化データ</a></li>
+        <li class="active"><a href="fresh.html">記事を直したとき</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="update.html">更新・停止・削除</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>記事を直したとき</h1>
+    <p class="lead">記事を直した後、前に見た人にも新しいページを出すための設定です。「その他」タブの 2 つ目の項目です。</p>
+
+    <p>このページの内容:</p>
+    <ul>
+        <li><a href="#why">なぜ必要か</a></li>
+        <li><a href="#steps">設定の手順</a></li>
+        <li><a href="#off">外したほうがよいとき</a></li>
+        <li><a href="#scope">効く範囲</a></li>
+        <li><a href="#help">画面の説明</a></li>
+    </ul>
+    <figure class="screenshot">
+        <img src="images/screenshots/fresh-on.png" alt="記事を直したときの項目" class="lightbox-trigger" loading="lazy">
+        <figcaption>最初はチェックが入っています</figcaption>
+    </figure>
+
+    <h2 id="why">なぜ必要か</h2>
+    <p>ブラウザは、一度見たページをパソコンやスマホの中にしまっておき、次に開いたときに使い回すことがあります。速く出せる代わりに、記事を直しても、前に見た人には古いページが出ることがあります。</p>
+    <figure class="infographic">
+        <img src="images/infographics/fresh.png" alt="チェックの有無の違い" class="lightbox-trigger" style="cursor:zoom-in;" loading="lazy">
+        <figcaption>チェックを入れると、しまってあるページを使う前に、新しくなっていないかを確かめさせます</figcaption>
+    </figure>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:32%;">チェック</th><th>起きること</th></tr></thead>
+        <tbody>
+            <tr><td>あり（最初の設定）</td><td>記事を開くたびに、新しくなっていないかをブラウザが確かめます。直した内容がすぐに出ます。</td></tr>
+            <tr><td>なし</td><td>ブラウザにしまわれた古いページが、しばらく出ることがあります。</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h2 id="steps">設定の手順</h2>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p>「その他」タブを開きます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>「前に見た人にも、いつも新しいページを出す」のチェックを、付けるか外します。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p>画面の下の<strong>「設定を保存」</strong>を押します。上に「設定を保存しました。」と出れば完了です。</p></div>
+    </div>
+
+    <h2 id="off">外したほうがよいとき</h2>
+    <figure class="screenshot">
+        <img src="images/screenshots/fresh-off.png" alt="チェックを外したところ" class="lightbox-trigger" loading="lazy">
+        <figcaption>チェックを外したところ</figcaption>
+    </figure>
+    <p>サーバーの側でページをためて速く出しているサイトでは、このチェックがあると、ためたページが使われなくなることがあります。プラグインを入れてから表示が遅くなったときは、外してみてください。</p>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p>チェックを外して保存します。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>サーバーやキャッシュ系プラグインのキャッシュを消します。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p>記事を何回か開いて、速さが戻ったかを見ます。</p></div>
+    </div>
+
+    <h2 id="scope">効く範囲</h2>
+    <ul>
+        <li><a href="post-types.html">対象投稿タイプ</a>で選んだ種類の、記事のページにだけ効きます。トップページや一覧には効きません。</li>
+        <li>テーマやほかのプラグインが、ページの保存のしかたをすでに決めているときは、そちらを残し、何も足しません。</li>
+        <li>キャッシュ系のプラグインが古いページをためているときは、この設定だけでは新しくなりません。そのプラグインでキャッシュを消してください。</li>
+    </ul>
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>この設定とは別に、選んだ種類の記事のページでは「最後に更新した日時」を、いつもブラウザや検索エンジンに伝えています。</p>
+    </div>
+
+    <h2 id="help">画面の説明</h2>
+    <figure class="screenshot">
+        <img src="images/screenshots/fresh-help.png" alt="(i) を押したときの説明" class="lightbox-trigger" loading="lazy">
+        <figcaption>(i) を押すと、短い説明が出ます</figcaption>
+    </figure>
+    <div class="callout callout-note">
+        <div class="callout-title">「記事を直したとき」の (i) を押すと出る説明</div>
+        <p>チェックを入れると、前に記事を見た人にも、いつも新しいページが出ます（Cache-Control ヘッダーを付けます）。外すと、ブラウザに残った古いページがしばらく出ることがあります。サーバー側のページキャッシュが効かなくなり、表示が遅くなったときは外してください。</p>
+    </div>
+
+    <nav class="page-nav">
+        <a href="schema.html" class="prev">構造化データ</a>
+        <a href="recipes.html" class="next">目的別の設定例</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

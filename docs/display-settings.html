@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>詳細設定 - Kashiwazaki SEO Published &amp; Last Updated Dates マニュアル</title>
+    <title>設定画面の見方 - Kashiwazaki SEO Published &amp; Last Updated Dates マニュアル</title>
     <link rel="stylesheet" href="css/style.css?v=1">
 </head>
 <body>
@@ -12,252 +12,206 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <h2 style="color:#fff;">Published Dates</h2>
-        <span class="version">v1.0.3</span>
-        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
     </div>
     <ul>
         <li><a href="index.html">概要</a></li>
         <li><a href="setup.html">インストール・初期設定</a></li>
-        <li class="active"><a href="display-settings.html">詳細設定</a></li>
+        <li><a href="first-check.html">最初に確かめること</a></li>
+        <li class="active"><a href="display-settings.html">設定画面の見方</a></li>
+        <li><a href="position.html">表示位置</a></li>
+        <li><a href="update-rule.html">更新日の表示条件</a></li>
+        <li><a href="post-types.html">対象投稿タイプ</a></li>
+        <li><a href="pattern.html">デザインパターン</a></li>
+        <li><a href="style.html">表示スタイル</a></li>
+        <li><a href="color.html">日付の色</a></li>
+        <li><a href="label.html">ラベル</a></li>
+        <li><a href="format.html">日付の書式</a></li>
+        <li><a href="css.html">カスタムCSS</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="php.html">PHP 関数</a></li>
+        <li><a href="schema.html">構造化データ</a></li>
+        <li><a href="fresh.html">記事を直したとき</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="update.html">更新・停止・削除</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
         <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
     </ul>
 </nav>
 
 <main class="content">
-    <h1>詳細設定</h1>
-    <p class="lead">設定画面の各項目、出力される HTML、構造化データ (JSON-LD)、ショートコードと PHP 関数など、Kashiwazaki SEO Published &amp; Last Updated Dates の詳細を解説します。</p>
+    <h1>設定画面の見方</h1>
+    <p class="lead">設定画面の全体の見方と、保存のしかたです。項目ごとの詳しい説明は、それぞれのページにあります。</p>
 
-    <h2>設定画面の項目</h2>
-
-    <p>管理画面の左メニュー「Kashiwazaki SEO Published &amp; Last Updated Dates」から開く設定画面には、次の項目があります。</p>
-
-    <figure class="screenshot">
-        <img src="images/screenshots/02-pubdates-detail.png" alt="設定画面" class="lightbox-trigger">
-        <figcaption>設定画面 (撮影は v1.0.2。v1.0.3 では「更新日の表示条件」の行が表示されます)</figcaption>
+    <p>このページの内容:</p>
+    <ul>
+        <li><a href="#map">画面の地図</a></li>
+        <li><a href="#tab1">「表示する場所」タブ</a></li>
+        <li><a href="#tab2">「デザイン」タブ</a></li>
+        <li><a href="#tab3">「ショートコード・PHP」タブ</a></li>
+        <li><a href="#tab4">「その他」タブ</a></li>
+        <li><a href="#help">項目の説明を開く</a></li>
+        <li><a href="#save">保存のしかた</a></li>
+        <li><a href="#mobile">スマホで設定する</a></li>
+        <li><a href="#messages">画面に出るメッセージの一覧</a></li>
+    </ul>
+    <figure class="infographic">
+        <img src="images/infographics/screen.png" alt="設定画面の地図" class="lightbox-trigger" style="cursor:zoom-in;" loading="lazy">
+        <figcaption>上から、確認用のリンク・タブ・設定の項目・保存のボタンが並びます</figcaption>
     </figure>
 
+    <h2 id="map">画面の地図</h2>
+    <div style="overflow-x:auto;">
     <table>
-        <thead>
-            <tr>
-                <th style="width:30%;">設定項目</th>
-                <th>説明</th>
-            </tr>
-        </thead>
+        <thead><tr><th style="width:22%;">場所</th><th>あるもの</th></tr></thead>
         <tbody>
-            <tr>
-                <td>表示位置</td>
-                <td>記事の前 / 記事の後 / 記事の前後両方 / 自動表示しない（ショートコードのみ）から選びます。</td>
-            </tr>
-            <tr>
-                <td>対象投稿タイプ</td>
-                <td>日付を表示する投稿タイプにチェックを入れます。チェックした投稿タイプごとに「公開日を表示」「更新日を表示」を選べます。両方を外すと、その投稿タイプでは日付を表示しません（構造化データと Last-Modified ヘッダーは出力されます）。</td>
-            </tr>
-            <tr>
-                <td>表示スタイル</td>
-                <td>アイコン + テキスト / アイコンのみ / テキストのみ から選びます。</td>
-            </tr>
-            <tr>
-                <td>日付フォーマット</td>
-                <td>PHP の日付フォーマットで指定します（既定は <code>Y年n月j日</code>）。WordPress の「設定 &gt; 一般」の日付形式ではなく、ここで指定した形式が使われます。</td>
-            </tr>
-            <tr>
-                <td>時間を表示</td>
-                <td>チェックすると日付の後ろに時刻（<code>H:i</code>）を付けます。</td>
-            </tr>
-            <tr>
-                <td>構造化マークアップ</td>
-                <td>チェックすると JSON-LD を出力します（下の「構造化データ (JSON-LD)」参照）。</td>
-            </tr>
-            <tr>
-                <td>カラー設定（日付の色）</td>
-                <td>アイコン・ラベル・日付の色を 1 色で指定します。公開日と更新日を両方表示するときは、公開日が薄く表示されます。</td>
-            </tr>
-            <tr>
-                <td>デザインパターン</td>
-                <td>バッジスタイル / シンプルテキスト / ボックススタイル / ライン付きスタイル の 4 種類から選びます。</td>
-            </tr>
-            <tr>
-                <td>ラベルテキスト</td>
-                <td>公開日・更新日の前に付ける文字（既定は「公開日」「更新日」）。表示スタイルが「アイコンのみ」のときは使われないため、行が隠れます。</td>
-            </tr>
-            <tr>
-                <td>更新日の表示条件</td>
-                <td>「公開直後の場合は更新日を表示しない」にチェックすると、公開から 24 時間以内の更新は更新日として表示しません。対象投稿タイプのどれかで「更新日を表示」にチェックしているときだけ、この行が表示されます。</td>
-            </tr>
-            <tr>
-                <td>カスタムCSS</td>
-                <td>サイト全体の &lt;head&gt; に追加するスタイルです。HTML タグは取り除かれます（子セレクタ <code>&gt;</code> や引用符はそのまま使えます）。</td>
-            </tr>
+            <tr><td>① 上のリンク</td><td>「公開中の記事で表示を見る」で実際の記事を、「マニュアル」でこのマニュアルを開きます。どちらも新しいタブで開きます。</td></tr>
+            <tr><td>② タブ</td><td>「表示する場所」「デザイン」「ショートコード・PHP」「その他」の 4 つ。押すとすぐに切り替わり、入力中の内容は消えません。</td></tr>
+            <tr><td>③ 設定の項目</td><td>項目の名前の右の (i) を押すと、説明が開きます。</td></tr>
+            <tr><td>④ 設定を保存</td><td>4 つのタブの内容を、まとめて保存します。「ショートコード・PHP」タブには保存するものが無いので、ボタンは出ません。</td></tr>
         </tbody>
     </table>
-
-    <h3>どの日付が表示されるか</h3>
-
-    <table>
-        <thead>
-            <tr>
-                <th style="width:40%;">投稿タイプの設定</th>
-                <th>表示</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>公開日を表示・更新日を表示</td>
-                <td>公開日を表示します。実際に更新されていれば更新日も表示します（「公開直後の場合は更新日を表示しない」がオンなら、公開から 24 時間以内の更新は表示しません）。</td>
-            </tr>
-            <tr>
-                <td>公開日を表示のみ</td>
-                <td>公開日だけを表示します。</td>
-            </tr>
-            <tr>
-                <td>更新日を表示のみ</td>
-                <td>更新日を表示します。更新日が表示条件で隠れるとき（未更新・公開直後の更新）も、日付を 1 つ表示します。その値は実際の最終更新日時（未更新の投稿では公開日時と同じ）です。</td>
-            </tr>
-            <tr>
-                <td>両方とも外す</td>
-                <td>日付を表示しません。</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h3>フロントエンド表示例</h3>
+    </div>
     <figure class="screenshot">
-        <img src="images/screenshots/03-frontend-dates.png" alt="日付バッジの表示例" class="lightbox-trigger">
-        <figcaption>投稿ページに表示された公開日・更新日バッジ</figcaption>
+        <img src="images/screenshots/screen-top.png" alt="画面の上の部分" class="lightbox-trigger" loading="lazy">
+        <figcaption>確認用のリンクとタブ</figcaption>
     </figure>
 
-    <h2>出力される HTML</h2>
-
-    <p>記事本文の前後に、次のような HTML を挿入します。日付は <code>&lt;published-date&gt;</code> / <code>&lt;updated-date&gt;</code> というカスタム要素で囲まれ、<code>datetime</code> 属性にサイトのタイムゾーン付きの ISO 8601 形式の日時が入ります。</p>
-
-    <pre><code>&lt;div class="ksplud-dates-wrapper ksplud-pattern-badge ksplud-both-dates"&gt;
-  &lt;div class="ksplud-date ksplud-date-updated"&gt;
-    &lt;span class="ksplud-icon"&gt;(アイコン)&lt;/span&gt;
-    &lt;span class="ksplud-label"&gt;更新日:&lt;/span&gt;
-    &lt;updated-date datetime="2024-06-20T15:45:00+09:00"&gt;2024年6月20日&lt;/updated-date&gt;
-  &lt;/div&gt;
-  &lt;div class="ksplud-date ksplud-date-published"&gt;
-    &lt;span class="ksplud-icon"&gt;(アイコン)&lt;/span&gt;
-    &lt;span class="ksplud-label"&gt;公開日:&lt;/span&gt;
-    &lt;published-date datetime="2024-01-15T10:30:00+09:00"&gt;2024年1月15日&lt;/published-date&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
-
-    <div class="callout callout-note">
-        <div class="callout-title">補足</div>
-        <p>見た目はプラグインの CSS（<code>public/css/public-style.css</code>）と、設定画面の色・デザインパターンで決まります。テーマの CSS が優先される場合は「カスタムCSS」で調整してください。</p>
-    </div>
-
-    <div class="callout callout-warning">
-        <div class="callout-title">表示後の要素（JavaScript による置き換え）</div>
-        <p>上の HTML はサーバーが出力する形（ページのソース）です。ブラウザでは、プラグインの JavaScript（<code>public/js/custom-elements.js</code>）がページの読み込みの約 0.1 秒後に <code>&lt;published-date&gt;</code> / <code>&lt;updated-date&gt;</code> を <code>&lt;span class="ksplud-published-date-fallback"&gt;</code> / <code>&lt;span class="ksplud-updated-date-fallback"&gt;</code> に置き換えます。日時は <code>datetime</code> 属性から <code>data-datetime</code> 属性に移ります。</p>
-        <p>開発者ツールで見える要素はこの span です。「カスタムCSS」で日付の文字にスタイルを当てるときは、<code>published-date, updated-date, .ksplud-published-date-fallback, .ksplud-updated-date-fallback</code> の両方を指定してください（プラグインの色の指定も両方に当てています）。</p>
-    </div>
-
-    <h2>構造化データ (JSON-LD)</h2>
-
-    <p>「構造化マークアップ」をオンにすると、対象投稿タイプの個別ページの &lt;head&gt; に次の JSON-LD を出力します。日付の表示設定（公開日・更新日の表示の有無）とは独立して出力されます。</p>
-
-    <pre><code>{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "DigitalDocument",
-      "@id": "https://example.com/post-url/#doc",
-      "url": "https://example.com/post-url/",
-      "datePublished": "2024-01-15T10:30:00+09:00",
-      "dateModified": "2024-06-20T15:45:00+09:00"
-    },
-    {
-      "@type": "CreateAction",
-      "@id": "https://example.com/post-url/#create",
-      "startTime": "2024-01-15T10:30:00+09:00",
-      "object": { "@id": "https://example.com/post-url/#doc" }
-    },
-    {
-      "@type": "UpdateAction",
-      "@id": "https://example.com/post-url/#update",
-      "startTime": "2024-06-20T15:45:00+09:00",
-      "object": { "@id": "https://example.com/post-url/#doc" }
-    }
-  ]
-}</code></pre>
-
+    <h2 id="tab1">「表示する場所」タブ</h2>
+    <p>日付を、どの記事の・どこに出すかを決めます。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/screen-display.png" alt="「表示する場所」タブ" class="lightbox-trigger" loading="lazy">
+        <figcaption>「表示する場所」タブ</figcaption>
+    </figure>
+    <div style="overflow-x:auto;">
     <table>
-        <thead>
-            <tr>
-                <th style="width:30%;">スキーマ</th>
-                <th>役割</th>
-            </tr>
-        </thead>
+        <thead><tr><th style="width:32%;">項目</th><th>決めること</th></tr></thead>
         <tbody>
-            <tr>
-                <td>DigitalDocument</td>
-                <td>ページの URL・公開日 (datePublished)・最終更新日 (dateModified)</td>
-            </tr>
-            <tr>
-                <td>CreateAction</td>
-                <td>公開の出来事（startTime = 公開日時）。object で DigitalDocument を指します</td>
-            </tr>
-            <tr>
-                <td>UpdateAction</td>
-                <td>更新の出来事（startTime = 最終更新日時）。最終更新日時が公開日時と違うときだけ出力します</td>
-            </tr>
+            <tr><td><a href="position.html">表示位置</a></td><td>本文の前・後・両方・自動では出さない</td></tr>
+            <tr><td><a href="update-rule.html">更新日の表示条件</a></td><td>公開から24時間以内の直しで、更新日を出すか</td></tr>
+            <tr><td><a href="post-types.html">対象投稿タイプ</a></td><td>日付を出す記事の種類と、公開日・更新日のどちらを出すか</td></tr>
         </tbody>
     </table>
-
-    <div class="callout callout-note">
-        <div class="callout-title">補足</div>
-        <p>テーマや他の SEO プラグインが出力する Article・BlogPosting・WebPage とは別の型（DigitalDocument）を使うため、既存の構造化データと競合しません。出力は Schema.org Validator やリッチリザルトテストで確認できます。</p>
     </div>
 
-    <h2>Last-Modified ヘッダー</h2>
-
-    <p>対象投稿タイプの個別ページでは、HTTP レスポンスに <code>Last-Modified</code> ヘッダー（投稿の最終更新日時、GMT）を付けます。</p>
-
-    <h2>ショートコード</h2>
-
+    <h2 id="tab2">「デザイン」タブ</h2>
+    <p>見た目を決めます。上の<strong>「見本」</strong>は、選んだ内容に合わせてその場で変わります。見本は、画面を下へ動かしても上に残ります。保存するまで、公開中の記事は変わりません。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/screen-design.png" alt="「デザイン」タブ" class="lightbox-trigger" loading="lazy">
+        <figcaption>「デザイン」タブ。上に見本があります</figcaption>
+    </figure>
+    <div style="overflow-x:auto;">
     <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">ショートコード</th>
-                <th>説明・属性</th>
-            </tr>
-        </thead>
+        <thead><tr><th style="width:32%;">項目</th><th>決めること</th></tr></thead>
         <tbody>
-            <tr>
-                <td><code>[published_date]</code></td>
-                <td>公開日を表示します。属性: <code>format</code>（日付形式）、<code>icon</code>（true / false）、<code>label</code>（ラベルの文字）、<code>class</code>（追加の CSS クラス）</td>
-            </tr>
-            <tr>
-                <td><code>[updated_date]</code></td>
-                <td>更新日を表示します。属性は <code>[published_date]</code> と同じものに加えて <code>hide_if_not_modified</code>（true / false。省略すると設定画面の「公開直後の場合は更新日を表示しない」に従う）</td>
-            </tr>
-            <tr>
-                <td><code>[publish_update_dates]</code></td>
-                <td>更新日と公開日を並べて表示します。属性: <code>separator</code>（区切りの文字）、<code>wrapper_class</code>（全体を囲む要素の CSS クラス）</td>
-            </tr>
+            <tr><td><a href="pattern.html">デザインパターン</a></td><td>日付の囲み方（4 種類）</td></tr>
+            <tr><td><a href="style.html">表示スタイル</a></td><td>アイコンとラベルの付け方（3 種類）</td></tr>
+            <tr><td><a href="color.html">日付の色</a></td><td>アイコン・ラベル・日付の色</td></tr>
+            <tr><td><a href="label.html">ラベル</a></td><td>「公開日」「更新日」の文字</td></tr>
+            <tr><td><a href="format.html">日付の書式</a></td><td>日付の書き方と、時刻を付けるか</td></tr>
+            <tr><td><a href="css.html">カスタムCSS</a></td><td>さらに細かい見た目の変更</td></tr>
         </tbody>
     </table>
+    </div>
 
-    <h2>PHP 関数</h2>
+    <h2 id="tab3">「ショートコード・PHP」タブ</h2>
+    <p>好きな場所に日付を出すための書き方が並びます。設定する項目はありません。「コピー」を押して、使う場所に貼ります。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/screen-code.png" alt="「ショートコード・PHP」タブ" class="lightbox-trigger" loading="lazy">
+        <figcaption>「ショートコード・PHP」タブ</figcaption>
+    </figure>
+    <p>詳しくは、<a href="shortcode.html">ショートコード</a>と<a href="php.html">PHP 関数</a>のページにあります。</p>
 
-    <pre><code>&lt;?php KSPLUD_Display::display_both_dates(); ?&gt;           // 設定どおりの日付表示 (HTML)
-&lt;?php KSPLUD_Display::display_published_date(); ?&gt;       // 公開日 (HTML)
-&lt;?php KSPLUD_Display::display_updated_date(); ?&gt;         // 更新日 (HTML)
-&lt;?php echo KSPLUD_Display::get_published_date(null, 'Y/m/d'); ?&gt; // 公開日の文字だけ
-&lt;?php echo KSPLUD_Display::get_updated_date(null, 'Y/m/d'); ?&gt;   // 更新日の文字だけ</code></pre>
+    <h2 id="tab4">「その他」タブ</h2>
+    <p>見た目に出ない設定です。いちばん下に、使っているバージョンと、作者のサイト（SEO対策研究室）へのリンクがあります。リンクは新しいタブで開きます。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/screen-other.png" alt="「その他」タブ" class="lightbox-trigger" loading="lazy">
+        <figcaption>「その他」タブ</figcaption>
+    </figure>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:32%;">項目</th><th>決めること</th></tr></thead>
+        <tbody>
+            <tr><td><a href="schema.html">構造化データ</a></td><td>検索エンジン向けの日付を入れるか</td></tr>
+            <tr><td><a href="fresh.html">記事を直したとき</a></td><td>前に見た人にも、いつも新しいページを出すか</td></tr>
+            <tr><td><a href="update.html#uninstall">削除するとき</a></td><td>プラグインを削除したら、設定も消すか</td></tr>
+        </tbody>
+    </table>
+    </div>
 
-    <p>いずれも第 1 引数に投稿 ID を渡せます（省略時は現在の投稿）。<code>display_*</code> は第 2 引数に <code>false</code> を渡すと出力せずに HTML を返します。</p>
+    <h2 id="help">項目の説明を開く</h2>
+    <p>項目の名前の右の (i) を押すと、その場に説明が開きます。もう一度押すと閉じます。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/screen-help-closed.png" alt="説明を閉じた状態" class="lightbox-trigger" loading="lazy">
+        <figcaption>閉じた状態</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/screen-help-open.png" alt="説明を開いた状態" class="lightbox-trigger" loading="lazy">
+        <figcaption>(i) を押した状態。項目の上に説明が出ます</figcaption>
+    </figure>
+
+    <h2 id="save">保存のしかた</h2>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p>項目を変えると、ボタンの横に<strong>「保存していない変更があります」</strong>と出ます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>ほかのタブも変えたいときは、そのままタブを切り替えて変えます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p><strong>「設定を保存」</strong>を押します。どのタブで押しても、全部のタブの内容が保存されます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-body"><p>上に<strong>「設定を保存しました。」</strong>と出れば完了です。</p></div>
+    </div>
+    <figure class="screenshot">
+        <img src="images/screenshots/screen-unsaved.png" alt="保存していない変更の知らせ" class="lightbox-trigger" loading="lazy">
+        <figcaption>変更すると、ボタンの横に知らせが出ます</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/screen-saved.png" alt="保存した後の画面" class="lightbox-trigger" loading="lazy">
+        <figcaption>保存が終わると、上に緑の線の知らせが出ます</figcaption>
+    </figure>
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>保存しないまま別のページへ移ろうとすると、「変更が保存されない可能性があります」のようなブラウザの確認の窓が出ます。「キャンセル」を押すと、画面に残れます。文言はブラウザによって違います。</p>
+    </div>
+
+    <h2 id="mobile">スマホで設定する</h2>
+    <p>スマホの管理画面でも、同じ項目を設定できます。保存のボタンは、画面の下に出ます。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/screen-mobile.png" alt="スマホで開いた設定画面" class="lightbox-trigger" loading="lazy">
+        <figcaption>スマホで開いた設定画面</figcaption>
+    </figure>
+
+    <h2 id="messages">画面に出るメッセージの一覧</h2>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:44%;">メッセージ</th><th>意味とすること</th></tr></thead>
+        <tbody>
+            <tr><td>設定を保存しました。</td><td>保存が終わりました。「公開中の記事で表示を見る」で確かめます。</td></tr>
+            <tr><td>保存していない変更があります</td><td>まだ保存していません。「設定を保存」を押します。</td></tr>
+            <tr><td>投稿タイプを1つ以上選んでください。日付を自動で出したくないときは、上の「表示位置」で「自動表示しない」を選びます。</td><td>「対象投稿タイプ」のチェックが 1 つもありません。1 つ以上選んでから保存します。</td></tr>
+            <tr><td>日付は自動では出ません。</td><td>表示位置で「自動表示しない」を選んでいます。<a href="shortcode.html">ショートコード</a>を書いた所にだけ日付が出ます。</td></tr>
+            <tr><td>コピーしました</td><td>書き方をコピーしました。使う場所に貼り付けます。</td></tr>
+            <tr><td>コピーできません</td><td>ブラウザがコピーを許していません。書き方を手で選んでコピーします。</td></tr>
+        </tbody>
+    </table>
+    </div>
 
     <nav class="page-nav">
-        <a href="setup.html" class="prev">&laquo; インストール・初期設定</a>
-        <a href="troubleshooting.html" class="next">トラブルシューティング &raquo;</a>
+        <a href="first-check.html" class="prev">最初に確かめること</a>
+        <a href="position.html" class="next">表示位置</a>
     </nav>
 
     <footer class="manual-footer">
         <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.3</p>
+        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.4</p>
     </footer>
 </main>
 

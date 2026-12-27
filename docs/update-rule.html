@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>更新日の表示条件 - Kashiwazaki SEO Published &amp; Last Updated Dates マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Published Dates</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="first-check.html">最初に確かめること</a></li>
+        <li><a href="display-settings.html">設定画面の見方</a></li>
+        <li><a href="position.html">表示位置</a></li>
+        <li class="active"><a href="update-rule.html">更新日の表示条件</a></li>
+        <li><a href="post-types.html">対象投稿タイプ</a></li>
+        <li><a href="pattern.html">デザインパターン</a></li>
+        <li><a href="style.html">表示スタイル</a></li>
+        <li><a href="color.html">日付の色</a></li>
+        <li><a href="label.html">ラベル</a></li>
+        <li><a href="format.html">日付の書式</a></li>
+        <li><a href="css.html">カスタムCSS</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="php.html">PHP 関数</a></li>
+        <li><a href="schema.html">構造化データ</a></li>
+        <li><a href="fresh.html">記事を直したとき</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="update.html">更新・停止・削除</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>更新日の表示条件</h1>
+    <p class="lead">公開してすぐの直しで「更新日」が出ないようにする設定です。「表示する場所」タブの 2 つ目の項目です。</p>
+
+    <p>このページの内容:</p>
+    <ul>
+        <li><a href="#what">何をする設定か</a></li>
+        <li><a href="#compare">チェックの有無で比べる</a></li>
+        <li><a href="#steps">設定の手順</a></li>
+        <li><a href="#only">「更新日」だけを出す設定にしているとき</a></li>
+        <li><a href="#modified">「更新」と見なされる操作</a></li>
+        <li><a href="#schema">構造化データとの関係</a></li>
+        <li><a href="#help">画面の説明</a></li>
+    </ul>
+    <figure class="screenshot">
+        <img src="images/screenshots/rule-on.png" alt="更新日の表示条件の項目" class="lightbox-trigger" loading="lazy">
+        <figcaption>最初はチェックが入っています</figcaption>
+    </figure>
+
+    <h2 id="what">何をする設定か</h2>
+    <p>公開した直後は、誤字の直しや写真の差し替えをすることがよくあります。そのたびに「更新日」が出ると、公開日と同じ日が 2 つ並んでしまいます。チェックを入れておくと、公開から24時間以内の直しでは、更新日を出しません。</p>
+    <figure class="infographic">
+        <img src="images/infographics/update-rule.png" alt="更新日が出る時期" class="lightbox-trigger" style="cursor:zoom-in;" loading="lazy">
+        <figcaption>公開から24時間より後に直した記事に、更新日が出ます</figcaption>
+    </figure>
+    <div style="overflow-x:auto;">
+    <table>
+        <thead><tr><th style="width:32%;">チェック</th><th>更新日が出る記事</th></tr></thead>
+        <tbody>
+            <tr><td>あり（最初の設定）</td><td>公開から24時間以上たってから直した記事</td></tr>
+            <tr><td>なし</td><td>公開した後に、一度でも直した記事のすべて</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>チェックを外すと、<a href="shortcode.html">ショートコード</a>と <a href="php.html">PHP 関数</a>の更新日は、まだ直していない記事でも出ます。そのときは、公開日と同じ日になります。</p>
+    </div>
+
+    <h2 id="compare">チェックの有無で比べる</h2>
+    <p>朝 9 時に公開し、10 時 20 分に誤字を直した記事の例です。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/rule-basil-on.png" alt="チェックありのときの表示" class="lightbox-trigger" loading="lazy">
+        <figcaption>チェックあり: 公開日だけが出ます</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/rule-off.png" alt="チェックを外したところ" class="lightbox-trigger" loading="lazy">
+        <figcaption>チェックを外すと…</figcaption>
+    </figure>
+    <figure class="screenshot">
+        <img src="images/screenshots/rule-basil-off.png" alt="チェックなしのときの表示" class="lightbox-trigger" loading="lazy">
+        <figcaption>チェックなし: 同じ日の更新日と公開日が並びます</figcaption>
+    </figure>
+    <p>公開の 3 日後に直した記事は、チェックがあっても更新日が出ます。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/rule-mint.png" alt="3 日後に直した記事" class="lightbox-trigger" loading="lazy">
+        <figcaption>公開の 3 日後に直した記事</figcaption>
+    </figure>
+
+    <h2 id="steps">設定の手順</h2>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body"><p>「表示する場所」タブを開きます。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body"><p>「公開から24時間以内の更新では、更新日を表示しない」のチェックを、付けるか外します。</p></div>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body"><p>画面の下の<strong>「設定を保存」</strong>を押します。上に「設定を保存しました。」と出れば完了です。</p></div>
+    </div>
+    <div class="callout callout-tip">
+        <div class="callout-title">おすすめ</div>
+        <p>ふつうは、チェックを入れたままにします。1 日に何度も直す速報のような記事で、直したことをすぐ伝えたいときに外します。その場合は、<a href="format.html#time">時刻も表示</a>すると、何時に直したかが分かります。</p>
+    </div>
+
+    <h2 id="only">「更新日」だけを出す設定にしているとき</h2>
+    <p>公開日を外して更新日だけを出す投稿タイプでは、24時間以内の直しでも日付を 1 つ出します。日付が何も出ないページにならないようにするためです。</p>
+    <figure class="screenshot">
+        <img src="images/screenshots/rule-updated-only.png" alt="更新日だけを出す設定のとき" class="lightbox-trigger" loading="lazy">
+        <figcaption>更新日だけを出す設定では、公開した日のうちでも「更新日」が 1 つ出ます</figcaption>
+    </figure>
+
+    <h2 id="modified">「更新」と見なされる操作</h2>
+    <p>WordPress の編集画面で、公開中の記事を保存（更新）すると、更新日が変わります。文章を変えずに保存したときも、変わることがあります。</p>
+    <ul>
+        <li>記事を予約して公開したときは、公開日より前の日が更新日に出ることはありません。</li>
+        <li>コメントが付いただけでは、更新日は変わりません。</li>
+    </ul>
+
+    <h2 id="schema">構造化データとの関係</h2>
+    <p>この設定が決めるのは、読む人に見える更新日だけです。<a href="schema.html">構造化データ</a>の更新日には、24時間以内の直しもそのまま入ります。</p>
+
+    <h2 id="help">画面の説明</h2>
+    <figure class="screenshot">
+        <img src="images/screenshots/rule-help.png" alt="(i) を押したときの説明" class="lightbox-trigger" loading="lazy">
+        <figcaption>(i) を押すと、同じ内容の短い説明が出ます</figcaption>
+    </figure>
+    <div class="callout callout-note">
+        <div class="callout-title">「更新日の表示条件」の (i) を押すと出る説明</div>
+        <p>公開してすぐの誤字の直しなどで更新日が出ないように、公開から24時間以内の更新は表示しません。外すと、公開後に一度でも更新した記事すべてに更新日が出ます。「更新日」だけを表示する投稿タイプでは、日付が何も出なくならないように、24時間以内でも日付を1つ出します。</p>
+    </div>
+
+    <nav class="page-nav">
+        <a href="position.html" class="prev">表示位置</a>
+        <a href="post-types.html" class="next">対象投稿タイプ</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Published &amp; Last Updated Dates v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>
